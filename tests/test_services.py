@@ -13,3 +13,6 @@ class ServicesTests(unittest.TestCase):
         self.assertEqual(
             set(PROFILE_NAMES), {"unknown", "workstation", "server", "network"}
         )
+
+    def test_alternative_http_port(self):
+        self.assertEqual(service_name(8080), "HTTP (альтернативный)")
