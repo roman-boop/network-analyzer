@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Участник 2. Анализ &#8212; документация Анализатор сети </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Участник 3. Хранение и мониторинг" href="system.html" />
+    <link rel="prev" title="Участник 1. Сканирование" href="scanner.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Участник 2. Анализ<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-analyzer_app.services">
+<span id="id2"></span><h2>Профили устройств и справочник портов<a class="headerlink" href="#module-analyzer_app.services" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Справочник портов и названия профилей устройств.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.services.service_name">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.services.</span></span><span class="sig-name descname"><span class="pre">service_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.services.service_name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть типовое назначение TCP-порта из справочника.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>port</strong> (<em>int</em>) – Номер TCP-порта.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Название типового сервиса или строка «Неизвестный сервис».</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.changes">
+<span id="id3"></span><h2>Сравнение аудитов<a class="headerlink" href="#module-analyzer_app.changes" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Сравнение завершённых аудитов одной подсети.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.changes._index_devices">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.changes.</span></span><span class="sig-name descname"><span class="pre">_index_devices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">devices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shared_macs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.changes._index_devices" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сгруппировать устройства по ключам для сравнения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>devices</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a><em>]</em>) – Список устройств из одного аудита.</p></li>
+<li><p><strong>shared_macs</strong> (<em>set</em><em>[</em><em>str</em><em>]</em>) – MAC-адреса, которым соответствуют несколько IP.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Словарь устройств. При общем или пустом MAC ключ включает IP.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[tuple[str, str], <a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.changes._port_changes">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.changes.</span></span><span class="sig-name descname"><span class="pre">_port_changes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.changes._port_changes" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Найти переходы между закрытым и открытым состояниями порта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Устройство из текущего аудита.</p></li>
+<li><p><strong>previous</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a><em>]</em>) – То же устройство в прошлых аудитах от новых к старым.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Изменения портов с однозначным текущим и последним результатом.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.changes.observed_macs">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.changes.</span></span><span class="sig-name descname"><span class="pre">observed_macs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">devices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.changes.observed_macs" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Собрать все наблюдавшиеся связки IP и MAC в аудите.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>devices</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a><em>]</em>) – Список устройств из одного аудита.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Множества известных MAC-адресов в нижнем регистре по IP.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, set[str]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.changes.mac_conflict_message">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.changes.</span></span><span class="sig-name descname"><span class="pre">mac_conflict_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">macs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.changes.mac_conflict_message" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описать наблюдение нескольких MAC-адресов у одного IP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>macs</strong> (<em>set</em><em>[</em><em>str</em><em>]</em>) – Разные MAC-адреса, наблюдавшиеся для этого IP.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сообщение с отсортированным списком наблюдавшихся адресов.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.changes.compare">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.changes.</span></span><span class="sig-name descname"><span class="pre">compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.changes.compare" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сравнить результаты завершённых проверок одной подсети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Текущий аудит.</p></li>
+<li><p><strong>history</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a><em>]</em>) – Предыдущие аудиты от старых к новым. Сравнение учитывает
+проверки с тем же интерфейсом и диапазоном адресов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Новые и исчезнувшие устройства, изменения IP, MAC и портов, а также
+впервые наблюдавшиеся или изменившиеся группы MAC на одном IP.
+Смена MAC фиксируется по соседним аудитам с однозначными ответами.
+Исчезновение фиксируется после двух проверок без устройства.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.rules">
+<span id="id4"></span><h2>Предупреждения<a class="headerlink" href="#module-analyzer_app.rules" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Предупреждения по результатам проверки адресов и доступных портов.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.rules._port_warning">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.rules.</span></span><span class="sig-name descname"><span class="pre">_port_warning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outside_policy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.rules._port_warning" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выбрать одно предупреждение для открытого порта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Устройство, на котором доступен порт.</p></li>
+<li><p><strong>number</strong> (<em>int</em>) – Номер открытого TCP-порта вне разрешённого списка.</p></li>
+<li><p><strong>kind</strong> (<em>str</em>) – Тип устройства, заданный в профиле.</p></li>
+<li><p><strong>is_new</strong> (<em>bool</em>) – Порт перешёл из закрытого в открытое состояние.</p></li>
+<li><p><strong>outside_policy</strong> (<em>bool</em>) – В профиле есть список разрешённых портов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Предупреждение с пояснением или None, если правило не сработало.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="scanner.html#analyzer_app.models.Warning" title="analyzer_app.models.Warning"><em>Warning</em></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.rules.analyze">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.rules.</span></span><span class="sig-name descname"><span class="pre">analyze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.rules.analyze" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сформировать предупреждения для устройств текущего аудита.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Текущий аудит с состояниями портов.</p></li>
+<li><p><strong>changes</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a><em>]</em>) – Изменения устройств и портов с предыдущего аудита.</p></li>
+<li><p><strong>profiles</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="scanner.html#analyzer_app.models.Profile" title="analyzer_app.models.Profile"><em>Profile</em></a><em>]</em>) – Профили по MAC-адресу или IP, если MAC неизвестен. Непустой
+список разрешённых портов включает проверку остальных портов
+по профилю. Пустой список оставляет только общие правила.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Предупреждения с уровнем риска, устройством и пояснением правила.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.Warning" title="analyzer_app.models.Warning"><em>Warning</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.advice">
+<span id="ufw"></span><h2>Рекомендации по UFW<a class="headerlink" href="#module-analyzer_app.advice" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Рекомендации и ручные меры защиты для локального UFW.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.advice.AccessPlan">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">AccessPlan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">preview</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apply</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">undo</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice.AccessPlan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Команды для ограничения доступа к одному локальному порту.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>preview</strong> (<em>str</em>) – Показ изменений UFW в режиме dry-run.</p></li>
+<li><p><strong>apply</strong> (<em>str</em>) – Добавление запрета на входящие TCP-подключения.</p></li>
+<li><p><strong>undo</strong> (<em>str</em>) – Удаление именно этого запрета после его добавления.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>preview</strong> (<em>str</em>)</p></li>
+<li><p><strong>apply</strong> (<em>str</em>)</p></li>
+<li><p><strong>undo</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.advice.AccessPlan.preview">
+<span class="sig-name descname"><span class="pre">preview</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.advice.AccessPlan.preview" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.advice.AccessPlan.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.advice.AccessPlan.apply" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.advice.AccessPlan.undo">
+<span class="sig-name descname"><span class="pre">undo</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.advice.AccessPlan.undo" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice._listener_family">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">_listener_family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice._listener_family" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает семейство IP-адреса сетевого сокета.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>address</strong> (<em>str</em>) – Локальный адрес из списка слушающих сокетов.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Версия IP для сокета вне loopback или None.
+Адрес IPv4, представленный в IPv6, учитывается как IPv4.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice._matches">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">_matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice._matches" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить, распространяется ли правило на TCP-порт и все адреса.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rule</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>FirewallRule</em></a>) – Правило UFW с назначением и источником трафика.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер локального TCP-порта.</p></li>
+<li><p><strong>family</strong> (<em>int</em>) – Версия IP, 4 или 6.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Признак совпадения порта, версии IP и любого адреса источника.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice._allows_any_source">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">_allows_any_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice._allows_any_source" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Определить действие первого подходящего входящего правила.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rules</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>FirewallRule</em></a><em>]</em>) – Правила UFW в порядке применения.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер локального TCP-порта.</p></li>
+<li><p><strong>family</strong> (<em>int</em>) – Версия IP, 4 или 6.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если первое распознанное правило разрешает доступ со всех
+адресов. False, если такого разрешения не найдено.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice.can_plan_local_block">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">can_plan_local_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice.can_plan_local_block" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет, можно ли ограничить доступ к видимому IPv4-сокету.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>report</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a>) – Последний отчёт о правилах и локальных сокетах.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер TCP-порта, доступ к которому нужно ограничить.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True при активном UFW и наличии локального сетевого IPv4-сокета.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice._has_exact_deny">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">_has_exact_deny</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice._has_exact_deny" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ищет ранее добавленное правило с тем же портом и источником.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>report</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a>) – Правила локального UFW.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер проверяемого TCP-порта.</p></li>
+<li><p><strong>source</strong> (<em>IPv4Network</em>) – IPv4-адрес или сеть в нормализованном виде.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если в таблице уже есть такой же входящий запрет UFW.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice.plan_local_block">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">plan_local_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice.plan_local_block" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Готовит команды ограничения входящего TCP для одного источника.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>report</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a>) – Последняя проверка локального UFW и слушающих сокетов.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер слушающего локального TCP-порта.</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>) – Подтверждённая IPv4-подсеть аудита до 256 адресов.</p></li>
+<li><p><strong>source</strong> (<em>str</em>) – IPv4-адрес или диапазон CIDR внутри этой подсети.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Команды проверки, применения и отмены одного входящего запрета.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Нет подходящего сокета, подсеть или источник неверны
+    либо в UFW уже существует такой запрет.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.advice.AccessPlan" title="analyzer_app.advice.AccessPlan"><em>AccessPlan</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.advice.recommend">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.advice.</span></span><span class="sig-name descname"><span class="pre">recommend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.advice.recommend" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Предложить ограничение входящего доступа для видимых правил UFW.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>report</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a>) – Состояние UFW, правила и локальные слушающие сокеты.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пояснения и команды для ручного применения. Команды формируются
+только для портов с явным разрешением доступа со всех адресов.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.Advice" title="analyzer_app.models.Advice"><em>Advice</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Анализатор сети</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="scanner.html">Участник 1. Сканирование</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Участник 2. Анализ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.services">Профили устройств и справочник портов</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.changes">Сравнение аудитов</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.rules">Предупреждения</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.advice">Рекомендации по UFW</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="system.html">Участник 3. Хранение и мониторинг</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Участник 4. Интерфейс</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="scanner.html" title="предыдущая глава">Участник 1. Сканирование</a></li>
+      <li>Next: <a href="system.html" title="следующая глава">Участник 3. Хранение и мониторинг</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

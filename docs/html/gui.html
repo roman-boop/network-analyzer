@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Участник 4. Интерфейс &#8212; документация Анализатор сети </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Участник 3. Хранение и мониторинг" href="system.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Участник 4. Интерфейс<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-analyzer_app.window">
+<span id="id2"></span><h2>Форма окна<a class="headerlink" href="#module-analyzer_app.window" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Загрузка формы Qt Designer и общие функции отображения таблиц.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.window.Window">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.window.</span></span><span class="sig-name descname"><span class="pre">Window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ui_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.window.Window" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Главное окно с загружаемой формой Qt Designer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ui</strong> – Корневой виджет формы с именованными полями и кнопками.</p>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ui_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p>
+</dd>
+</dl>
+<p>Загрузить форму и настроить таблицы и выбор портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ui_path</strong> (<em>Path</em><em> | </em><em>None</em>) – Путь к форме Qt Designer. По умолчанию используется
+форма, поставляемая с приложением.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – Форма недоступна или загрузчик Qt её отклонил.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.window.Window.update_port_inputs">
+<span class="sig-name descname"><span class="pre">update_port_inputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.window.Window.update_port_inputs" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать границы только при выборе своего диапазона.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.window.Window.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;Window&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QMainWindow&quot;:</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.window.Window.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.window.prepare_table">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.window.</span></span><span class="sig-name descname"><span class="pre">prepare_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stretch_column</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.window.prepare_table" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Настроить чтение таблицы и распределить ширину колонок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> – Таблица Qt, в которой будут показаны результаты.</p></li>
+<li><p><strong>stretch_column</strong> – Колонка для оставшегося места или None для всех.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.window.fill_table">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.window.</span></span><span class="sig-name descname"><span class="pre">fill_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.window.fill_table" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заменить строки таблицы и оставить ячейки только для чтения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> – Таблица Qt с подготовленными колонками.</p></li>
+<li><p><strong>rows</strong> – Последовательность строк со значениями для вывода.</p></li>
+<li><p><strong>wrap</strong> – Подобрать высоту строк по содержимому при включении.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.map_view">
+<span id="id3"></span><h2>Карта и карточка устройства<a class="headerlink" href="#module-analyzer_app.map_view" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Карта подсети и карточка обнаруженного устройства.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.map_view.Node">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">Node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_click</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.Node" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Метка шлюза или устройства на карте сети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>on_click</strong> – Действие при нажатии левой кнопкой, если оно назначено.</p>
+</dd>
+</dl>
+<p>Добавить круг и подпись узла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> – Координаты центра круга на сцене.</p></li>
+<li><p><strong>title</strong> – Текст под кругом.</p></li>
+<li><p><strong>gateway</strong> – Признак центрального узла.</p></li>
+<li><p><strong>on_click</strong> – Действие при нажатии.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.Node.mousePressEvent">
+<span class="sig-name descname"><span class="pre">mousePressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.Node.mousePressEvent" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вызвать действие узла при нажатии левой кнопки мыши.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие мыши, полученное от сцены Qt.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.map_view.NetworkMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">NetworkMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.NetworkMap" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сцена карты с устройствами вокруг шлюза или обозначения подсети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>view</strong> – Область просмотра карты.</p></li>
+<li><p><strong>show_device</strong> – Функция, открывающая карточку переданного устройства.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Подключить сцену к области просмотра.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>view</strong> – Виджет QGraphicsView для отображения карты.</p></li>
+<li><p><strong>show_device</strong> – Функция, открывающая карточку устройства.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.NetworkMap.show_audit">
+<span class="sig-name descname"><span class="pre">show_audit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.NetworkMap.show_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отобразить устройства аудита на концентрических окружностях.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>audit</strong> – Снимок подсети с адресом шлюза и результатами поиска.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.map_view.NetworkMap.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;NetworkMap&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QGraphicsScene&quot;:</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.map_view.NetworkMap.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">PortTableModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Модель таблицы проверенных TCP-портов в карточке устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>HEADERS</strong> – Заголовки столбцов в порядке их отображения.</p></li>
+<li><p><strong>ports</strong> – Все порты, проверенные для устройства.</p></li>
+<li><p><strong>open_ports</strong> – Порты, к которым удалось подключиться.</p></li>
+<li><p><strong>visible</strong> – Порты, которые показывает таблица при текущем фильтре.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Подготовить строки и включить фильтр открытых портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – Устройство с результатами проверки его портов.</p></li>
+<li><p><strong>parent</strong> – Родительский объект Qt.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.HEADERS">
+<span class="sig-name descname"><span class="pre">HEADERS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('TCP-порт',</span> <span class="pre">'Состояние',</span> <span class="pre">'Типовой</span> <span class="pre">сервис')</span></span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.HEADERS" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.show_open_only">
+<span class="sig-name descname"><span class="pre">show_open_only</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.show_open_only" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновить строки таблицы после смены фильтра.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> – Показывать только открытые порты при значении True.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.rowCount">
+<span class="sig-name descname"><span class="pre">rowCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;PySide6.QtCore.QModelIndex(-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">QObject(0x0))&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.rowCount" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть число видимых строк.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> – Родительский индекс Qt.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Число портов или ноль для вложенного индекса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.columnCount">
+<span class="sig-name descname"><span class="pre">columnCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;PySide6.QtCore.QModelIndex(-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">QObject(0x0))&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.columnCount" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть число столбцов для Qt.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> – Родительский индекс Qt.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Число столбцов или ноль для вложенного индекса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.data">
+<span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ItemDataRole.DisplayRole</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.data" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть значение ячейки для отображения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> – Индекс ячейки в модели.</p></li>
+<li><p><strong>role</strong> – Роль данных, запрошенная представлением Qt.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Номер порта, его состояние или типовой сервис. Для неверного
+индекса и неподдерживаемой роли возвращает None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.headerData">
+<span class="sig-name descname"><span class="pre">headerData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ItemDataRole.DisplayRole</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.headerData" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть подпись столбца для отображения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>section</strong> – Номер столбца или строки с нуля.</p></li>
+<li><p><strong>orientation</strong> – Ориентация заголовка.</p></li>
+<li><p><strong>role</strong> – Роль данных, запрошенная представлением Qt.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Заголовок запрошенного столбца или None для остальных запросов.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.map_view.PortTableModel.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;PortTableModel&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QAbstractTableModel&quot;:</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.map_view.PortTableModel.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.map_view.DeviceDialog">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">DeviceDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnose</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Карточка устройства со сведениями об адресах, портах и рисках.</p>
+<p>Подготовить карточку и выбор ручной диагностики.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – Результат аудита выбранного устройства.</p></li>
+<li><p><strong>warnings</strong> – Предупреждения, относящиеся к устройству.</p></li>
+<li><p><strong>diagnose</strong> – Функция диагностики с номером порта и видом проверки.</p></li>
+<li><p><strong>parent</strong> – Родительский виджет Qt.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.map_view.DeviceDialog.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;DeviceDialog&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QDialog&quot;:</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.workers">
+<span id="id4"></span><h2>Фоновые операции<a class="headerlink" href="#module-analyzer_app.workers" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Выполнение блокирующих операций вне потока интерфейса.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.workers.</span></span><span class="sig-name descname"><span class="pre">Task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.workers.Task" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Фоновая операция с передачей результата через сигналы Qt.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Имя задачи, под которым её отслеживает окно программы.</p></li>
+<li><p><strong>operation</strong> – Функция, получающая колбэк для сообщения о прогрессе.</p></li>
+<li><p><strong>succeeded</strong> – Сигнал с результатом завершившейся операции.</p></li>
+<li><p><strong>failed</strong> – Сигнал с текстом обработанной ошибки операции.</p></li>
+<li><p><strong>cancelled</strong> – Сигнал отмены операции.</p></li>
+<li><p><strong>progress</strong> – Сигнал с количеством выполненных и запланированных шагов.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Подготовить задачу к запуску в отдельном потоке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Имя для отслеживания задачи.</p></li>
+<li><p><strong>operation</strong> – Функция, принимающая колбэк прогресса и возвращающая
+результат задачи.</p></li>
+<li><p><strong>parent</strong> – Родительский объект Qt.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.succeeded">
+<span class="sig-name descname"><span class="pre">succeeded</span></span><a class="headerlink" href="#analyzer_app.workers.Task.succeeded" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#analyzer_app.workers.Task.failed" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.cancelled">
+<span class="sig-name descname"><span class="pre">cancelled</span></span><a class="headerlink" href="#analyzer_app.workers.Task.cancelled" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.progress">
+<span class="sig-name descname"><span class="pre">progress</span></span><a class="headerlink" href="#analyzer_app.workers.Task.progress" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.workers.Task.run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполнить операцию и отправить сигнал о её завершении.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.workers.Task.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;Task&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QThread&quot;:</span> <span class="pre">Methods:</span>&#160;&#160; <span class="pre">#12</span> <span class="pre">type=Signal,</span> <span class="pre">signature=succeeded(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#13</span> <span class="pre">type=Signal,</span> <span class="pre">signature=failed(QString),</span> <span class="pre">parameters=QString</span>&#160;&#160; <span class="pre">#14</span> <span class="pre">type=Signal,</span> <span class="pre">signature=cancelled()</span>&#160;&#160; <span class="pre">#15</span> <span class="pre">type=Signal,</span> <span class="pre">signature=progress(int,int),</span> <span class="pre">parameters=int,</span> <span class="pre">int</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.workers.Task.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.gui">
+<span id="id5"></span><h2>Графическое приложение<a class="headerlink" href="#module-analyzer_app.gui" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Подключение интерфейса к сканеру, анализатору и локальной истории.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.gui.local_time">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.gui.</span></span><span class="sig-name descname"><span class="pre">local_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestamp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.local_time" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Перевести время из ISO 8601 в локальную дату и время.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timestamp</strong> (<em>str</em>) – Исходная отметка времени с часовым поясом.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Локальное время для таблицы либо исходная строка при неверном формате.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.gui.parse_profile">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.gui.</span></span><span class="sig-name descname"><span class="pre">parse_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.parse_profile" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить поля профиля и преобразовать их в настройки устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mac</strong> (<em>str</em>) – MAC-адрес, введённый или выбранный пользователем.</p></li>
+<li><p><strong>ports_text</strong> (<em>str</em>) – Строка с номерами TCP-портов через запятую.</p></li>
+<li><p><strong>kind</strong> (<em>str</em>) – Код типа устройства из списка профилей.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>MAC-адрес в нижнем регистре и профиль с уникальными портами.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Тип, MAC-адрес или список портов некорректен.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[str, <a class="reference internal" href="scanner.html#analyzer_app.models.Profile" title="analyzer_app.models.Profile"><em>Profile</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.gui.FirewallPlanDialog">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.gui.</span></span><span class="sig-name descname"><span class="pre">FirewallPlanDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.FirewallPlanDialog" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает команды UFW для ручной работы в терминале.</p>
+<p>Подготовить ввод источника и независимые команды для копирования.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>report</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a>) – Последний успешный отчёт локального файрвола.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер слушающего TCP-порта.</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>) – Подсеть, выбранная на вкладке сканирования.</p></li>
+<li><p><strong>parent</strong> (<a class="reference internal" href="#analyzer_app.window.Window" title="analyzer_app.window.Window"><em>Window</em></a>) – Главное окно приложения.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.FirewallPlanDialog.update_command">
+<span class="sig-name descname"><span class="pre">update_command</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.FirewallPlanDialog.update_command" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить источник и показать выбранную команду UFW.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.gui.FirewallPlanDialog.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;FirewallPlanDialog&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QDialog&quot;:</span> <span class="pre">Methods:</span>&#160;&#160; <span class="pre">#41</span> <span class="pre">type=Slot,</span> <span class="pre">signature=update_command()</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.gui.FirewallPlanDialog.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.gui.</span></span><span class="sig-name descname"><span class="pre">MainWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">monitor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ui_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Управляет аудитами, настройками и фоновыми задачами интерфейса.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage</strong> – История, журнал и настройки приложения.</p></li>
+<li><p><strong>monitor</strong> – Планировщик, управляющий текущей проверкой.</p></li>
+<li><p><strong>settings</strong> – Настройки интервала и профилей устройств.</p></li>
+<li><p><strong>history</strong> – Аудиты от старого к новому.</p></li>
+<li><p><strong>events</strong> – Пары «время аудита, изменение» от старой к новой.</p></li>
+<li><p><strong>audit</strong> – Аудит, открытый на данный момент, или None.</p></li>
+<li><p><strong>changes</strong> – Изменения, относящиеся к открытому аудиту.</p></li>
+<li><p><strong>warnings</strong> – Предупреждения, относящиеся к открытому аудиту.</p></li>
+<li><p><strong>advice</strong> – Рекомендации из последнего аудита файрвола.</p></li>
+<li><p><strong>firewall_report</strong> – Последний отчёт файрвола или None при обновлении.</p></li>
+<li><p><strong>monitor_plan</strong> – Параметры периодической проверки или None.</p></li>
+<li><p><strong>tasks</strong> – Фоновые задачи и обработчики их результатов по именам.</p></li>
+<li><p><strong>closing</strong> – Запрошено закрытие окна с ожиданием фоновых задач.</p></li>
+<li><p><strong>timer</strong> – Таймер опроса планировщика в потоке Qt.</p></li>
+<li><p><strong>map</strong> – Графическая сцена сети.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>storage</strong> (<a class="reference internal" href="system.html#analyzer_app.storage.Storage" title="analyzer_app.storage.Storage"><em>Storage</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>monitor</strong> (<a class="reference internal" href="system.html#analyzer_app.monitor.Monitor" title="analyzer_app.monitor.Monitor"><em>Monitor</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>ui_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Создать интерфейс и начать чтение сохранённых данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage</strong> (<a class="reference internal" href="system.html#analyzer_app.storage.Storage" title="analyzer_app.storage.Storage"><em>Storage</em></a><em> | </em><em>None</em>) – Хранилище истории и настроек. При None создаётся
+хранилище с путями по умолчанию.</p></li>
+<li><p><strong>monitor</strong> (<a class="reference internal" href="system.html#analyzer_app.monitor.Monitor" title="analyzer_app.monitor.Monitor"><em>Monitor</em></a><em> | </em><em>None</em>) – Планировщик аудита или None для создания нового.</p></li>
+<li><p><strong>ui_path</strong> (<em>Path</em><em> | </em><em>None</em>) – Путь к форме Qt Designer или None для встроенной формы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – Не удалось открыть или загрузить форму.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.firewall_report">
+<span class="sig-name descname"><span class="pre">firewall_report</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><span class="pre">FirewallReport</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.gui.MainWindow.firewall_report" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.connect_controls">
+<span class="sig-name descname"><span class="pre">connect_controls</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.connect_controls" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Связать кнопки, таблицы и фильтры с обработчиками.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.launch">
+<span class="sig-name descname"><span class="pre">launch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_success</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.launch" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить операцию в отдельном потоке и подключить её сигналы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Уникальное имя операции, пока она выполняется.</p></li>
+<li><p><strong>operation</strong> – Функция задачи. Аудит принимает колбэк прогресса.</p></li>
+<li><p><strong>on_success</strong> – Обработчик результата в потоке интерфейса.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.task_succeeded">
+<span class="sig-name descname"><span class="pre">task_succeeded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.task_succeeded" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать результат задачи в открытом окне.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> – Данные, возвращённые фоновой операцией.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.task_failed">
+<span class="sig-name descname"><span class="pre">task_failed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.task_failed" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать сообщение об исключении от фоновой задачи.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> – Текст обработанного исключения.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.task_finished">
+<span class="sig-name descname"><span class="pre">task_finished</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.task_finished" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Освободить завершённую задачу и обновить доступные действия.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.update_buttons">
+<span class="sig-name descname"><span class="pre">update_buttons</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.update_buttons" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пересчитать доступность действий по выделению и задачам.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.load_data" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Прочитать настройки, историю и события в фоновом потоке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Настройки, история, события и список ошибок чтения.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.data_loaded">
+<span class="sig-name descname"><span class="pre">data_loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.data_loaded" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать загруженные настройки, историю и последний аудит.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> – Настройки, история, события и ошибки из фоновой задачи.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.refresh_interfaces">
+<span class="sig-name descname"><span class="pre">refresh_interfaces</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.refresh_interfaces" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начать обновление списка интерфейсов в фоновом потоке.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.interfaces_loaded">
+<span class="sig-name descname"><span class="pre">interfaces_loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interfaces</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.interfaces_loaded" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заполнить список активных интерфейсов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>interfaces</strong> – Список сетевых интерфейсов с IPv4-адресом.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.interface_changed">
+<span class="sig-name descname"><span class="pre">interface_changed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.interface_changed" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подставить локальную сеть выбранного интерфейса.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.make_plan">
+<span class="sig-name descname"><span class="pre">make_plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quick</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.make_plan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить поля и собрать параметры аудита.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>quick</strong> – Использовать быстрый список портов для мониторинга.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Выбранный интерфейс, локальная подсеть и список портов.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Интерфейс, подсеть или диапазон портов некорректен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.start_scan">
+<span class="sig-name descname"><span class="pre">start_scan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.start_scan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить ручную проверку, если другой аудит не выполняется.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.launch_scan">
+<span class="sig-name descname"><span class="pre">launch_scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.launch_scan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начать аудит и запись отчёта в отдельном потоке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>plan</strong> – Параметры проверки подсети.</p></li>
+<li><p><strong>cancel</strong> – Событие, которое запрашивает отмену проверки.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.stop_scan">
+<span class="sig-name descname"><span class="pre">stop_scan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.stop_scan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запросить отмену текущей проверки и обновить её статус.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.show_progress">
+<span class="sig-name descname"><span class="pre">show_progress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">done</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.show_progress" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать текущий ход проверки портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>done</strong> – Количество завершённых проверок портов.</p></li>
+<li><p><strong>total</strong> – Общее количество проверок или ноль во время обнаружения.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.scan_cancelled">
+<span class="sig-name descname"><span class="pre">scan_cancelled</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.scan_cancelled" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сбросить индикатор и сообщить об отмене проверки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.scan_completed">
+<span class="sig-name descname"><span class="pre">scan_completed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.scan_completed" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновить открытую проверку после завершения задачи.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> – Аудит, изменения и сообщение об ошибке записи.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.display_audit">
+<span class="sig-name descname"><span class="pre">display_audit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.display_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать карту, устройства, профили и предупреждения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> – Результат проверки, который открывает пользователь.</p></li>
+<li><p><strong>changes</strong> – Изменения аудита. Если не переданы, читаются из журнала.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.refresh_warnings">
+<span class="sig-name descname"><span class="pre">refresh_warnings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.refresh_warnings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пересчитать предупреждения и показать их число на вкладке.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.render_warnings">
+<span class="sig-name descname"><span class="pre">render_warnings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.render_warnings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заполнить таблицу по выбранному уровню предупреждений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.show_selected_device">
+<span class="sig-name descname"><span class="pre">show_selected_device</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.show_selected_device" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открыть карточку выбранного устройства из таблицы.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.show_device">
+<span class="sig-name descname"><span class="pre">show_device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.show_device" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать карточку устройства с портами и предупреждениями.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>device</strong> – Устройство из текущего аудита.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.start_diagnosis">
+<span class="sig-name descname"><span class="pre">start_diagnosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.start_diagnosis" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить ручную диагностику порта в фоновом потоке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> – Аудит, в котором найдено устройство.</p></li>
+<li><p><strong>device</strong> – Устройство, выбранное пользователем.</p></li>
+<li><p><strong>port</strong> – Номер открытого TCP-порта для проверки.</p></li>
+<li><p><strong>kind</strong> – Код операции HTTP, TLS или SSH.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.show_diagnosis">
+<span class="sig-name descname"><span class="pre">show_diagnosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.show_diagnosis" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открыть окно ответа ручной диагностики.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> – Текст ответа фоновой операции.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.toggle_monitor">
+<span class="sig-name descname"><span class="pre">toggle_monitor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.toggle_monitor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить или остановить периодическую проверку.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.monitor_tick">
+<span class="sig-name descname"><span class="pre">monitor_tick</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.monitor_tick" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить очередной аудит, когда его разрешает планировщик.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.render_history">
+<span class="sig-name descname"><span class="pre">render_history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.render_history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заполнить таблицы аудитов и событий от новых к старым.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.selected_audit">
+<span class="sig-name descname"><span class="pre">selected_audit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.selected_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Найти аудит по выделенной строке в истории.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Выбранный аудит или None, если строка не выбрана.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.open_audit">
+<span class="sig-name descname"><span class="pre">open_audit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.open_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открыть выбранный отчёт на вкладке сканирования.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.export_audit">
+<span class="sig-name descname"><span class="pre">export_audit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.export_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выбрать файл и формат отчёта, затем сохранить его в фоне.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.refresh_firewall">
+<span class="sig-name descname"><span class="pre">refresh_firewall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.refresh_firewall" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начать чтение правил файрвола и локальных сокетов.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.firewall_loaded">
+<span class="sig-name descname"><span class="pre">firewall_loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.firewall_loaded" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать статус файрвола, сокеты, правила и рекомендации.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>report</strong> – Результат локальной проверки файрвола.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.selected_advice">
+<span class="sig-name descname"><span class="pre">selected_advice</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.selected_advice" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Получить активную рекомендацию для выбранной строки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Рекомендация из текущего отчёта, если она выбрана.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="scanner.html#analyzer_app.models.Advice" title="analyzer_app.models.Advice"><em>Advice</em></a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.selected_firewall_port">
+<span class="sig-name descname"><span class="pre">selected_firewall_port</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.selected_firewall_port" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Получить порт для ограничения по выбранной строке сокетов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TCP-порт выбранного IPv4-сокета при активном UFW.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>int | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.copy_command">
+<span class="sig-name descname"><span class="pre">copy_command</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.copy_command" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Скопировать команду выбранной рекомендации в буфер обмена.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.open_firewall_plan">
+<span class="sig-name descname"><span class="pre">open_firewall_plan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.open_firewall_plan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открыть команды ограничения источника для выбранного порта.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.refresh_profiles">
+<span class="sig-name descname"><span class="pre">refresh_profiles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.refresh_profiles" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновить список адресов из аудита и сохранённых профилей.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.load_profile">
+<span class="sig-name descname"><span class="pre">load_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mac</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.load_profile" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заполнить форму профилем устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mac</strong> – MAC-адрес выбранного устройства.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.save_profile">
+<span class="sig-name descname"><span class="pre">save_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.save_profile" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить, сохранить профиль и пересчитать предупреждения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.write_settings">
+<span class="sig-name descname"><span class="pre">write_settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.write_settings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохранить текущие настройки и обработать ошибки записи.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True при успешной записи. False, если хранилище вернуло ошибку.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.closeEvent">
+<span class="sig-name descname"><span class="pre">closeEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.closeEvent" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Закрыть окно после отмены аудита и завершения потоков.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие закрытия Qt.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.staticMetaObject">
+<span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;MainWindow&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;Window&quot;:</span> <span class="pre">Methods:</span>&#160;&#160; <span class="pre">#39</span> <span class="pre">type=Slot,</span> <span class="pre">signature=task_succeeded(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#40</span> <span class="pre">type=Slot,</span> <span class="pre">signature=task_failed(QString),</span> <span class="pre">parameters=QString</span>&#160;&#160; <span class="pre">#41</span> <span class="pre">type=Slot,</span> <span class="pre">signature=task_finished()</span>&#160;&#160; <span class="pre">#42</span> <span class="pre">type=Slot,</span> <span class="pre">signature=data_loaded(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#43</span> <span class="pre">type=Slot,</span> <span class="pre">signature=refresh_interfaces()</span>&#160;&#160; <span class="pre">#44</span> <span class="pre">type=Slot,</span> <span class="pre">signature=interfaces_loaded(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#45</span> <span class="pre">type=Slot,</span> <span class="pre">signature=interface_changed()</span>&#160;&#160; <span class="pre">#46</span> <span class="pre">type=Slot,</span> <span class="pre">signature=start_scan()</span>&#160;&#160; <span class="pre">#47</span> <span class="pre">type=Slot,</span> <span class="pre">signature=stop_scan()</span>&#160;&#160; <span class="pre">#48</span> <span class="pre">type=Slot,</span> <span class="pre">signature=show_progress(int,int),</span> <span class="pre">parameters=int,</span> <span class="pre">int</span>&#160;&#160; <span class="pre">#49</span> <span class="pre">type=Slot,</span> <span class="pre">signature=scan_cancelled()</span>&#160;&#160; <span class="pre">#50</span> <span class="pre">type=Slot,</span> <span class="pre">signature=scan_completed(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#51</span> <span class="pre">type=Slot,</span> <span class="pre">signature=render_warnings()</span>&#160;&#160; <span class="pre">#52</span> <span class="pre">type=Slot,</span> <span class="pre">signature=show_selected_device()</span>&#160;&#160; <span class="pre">#53</span> <span class="pre">type=Slot,</span> <span class="pre">signature=show_diagnosis(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#54</span> <span class="pre">type=Slot,</span> <span class="pre">signature=toggle_monitor()</span>&#160;&#160; <span class="pre">#55</span> <span class="pre">type=Slot,</span> <span class="pre">signature=monitor_tick()</span>&#160;&#160; <span class="pre">#56</span> <span class="pre">type=Slot,</span> <span class="pre">signature=open_audit()</span>&#160;&#160; <span class="pre">#57</span> <span class="pre">type=Slot,</span> <span class="pre">signature=export_audit()</span>&#160;&#160; <span class="pre">#58</span> <span class="pre">type=Slot,</span> <span class="pre">signature=refresh_firewall()</span>&#160;&#160; <span class="pre">#59</span> <span class="pre">type=Slot,</span> <span class="pre">signature=firewall_loaded(PyObject),</span> <span class="pre">parameters=PyObject</span>&#160;&#160; <span class="pre">#60</span> <span class="pre">type=Slot,</span> <span class="pre">signature=copy_command()</span>&#160;&#160; <span class="pre">#61</span> <span class="pre">type=Slot,</span> <span class="pre">signature=open_firewall_plan()</span>&#160;&#160; <span class="pre">#62</span> <span class="pre">type=Slot,</span> <span class="pre">signature=load_profile(QString),</span> <span class="pre">parameters=QString</span>&#160;&#160; <span class="pre">#63</span> <span class="pre">type=Slot,</span> <span class="pre">signature=save_profile()</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.gui.MainWindow.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.gui.run_gui">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.gui.</span></span><span class="sig-name descname"><span class="pre">run_gui</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ui_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.run_gui" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запустить графическое приложение и дождаться его закрытия.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>storage</strong> (<a class="reference internal" href="system.html#analyzer_app.storage.Storage" title="analyzer_app.storage.Storage"><em>Storage</em></a><em> | </em><em>None</em>) – Хранилище истории и настроек. При None используется
+хранилище с путями по умолчанию.</p></li>
+<li><p><strong>ui_path</strong> (<em>Path</em><em> | </em><em>None</em>) – Путь к форме Qt Designer или None для штатной формы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код завершения приложения Qt.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – Форма не открылась или не содержит нужных элементов.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Анализатор сети</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="scanner.html">Участник 1. Сканирование</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Участник 2. Анализ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system.html">Участник 3. Хранение и мониторинг</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Участник 4. Интерфейс</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.window">Форма окна</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.map_view">Карта и карточка устройства</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.workers">Фоновые операции</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analyzer_app.gui">Графическое приложение</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="system.html" title="предыдущая глава">Участник 3. Хранение и мониторинг</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
