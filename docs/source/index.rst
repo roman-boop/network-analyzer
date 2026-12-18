@@ -1,12 +1,20 @@
 Анализатор сети
 ===============
 
-Справка описывает модули приложения и формируется из документационных строк
-Python. Для установки и учебной демонстрации используйте руководство
-``README.md`` в корне проекта.
+Краткое руководство по проверке собственной локальной IPv4-сети на Astra Linux.
 
 .. toctree::
-   :maxdepth: 2
+   :caption: Руководство
+   :maxdepth: 1
+
+   guides/scanner
+   guides/analysis
+   guides/system
+   guides/gui
+
+.. toctree::
+   :caption: Справка по коду
+   :maxdepth: 1
 
    scanner
    analysis
