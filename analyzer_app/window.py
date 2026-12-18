@@ -43,6 +43,10 @@ class Window(QMainWindow):
         except RuntimeError as error:
             raise RuntimeError(loader.errorString() or str(error)) from error
         self.setCentralWidget(self.ui)
+
+        tabs = self.ui.tabs.tabBar()
+        tabs.setElideMode(Qt.TextElideMode.ElideRight)
+        tabs.setUsesScrollButtons(False)
         if not hasattr(self.ui, "exportReport") and hasattr(
             self.ui, "exportJson"
         ):

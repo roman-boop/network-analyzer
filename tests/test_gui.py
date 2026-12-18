@@ -128,6 +128,10 @@ class GuiTest(unittest.TestCase):
     def test_monitoring_announces_findings_and_resets_badge(self):
         ui = self.window.ui
         self.window.resize(660, 480)
+        tabs = ui.tabs.tabBar()
+        font = tabs.font()
+        font.setPixelSize(16)
+        tabs.setFont(font)
         ui.tabs.setCurrentWidget(ui.monitorPage)
         warning_index = ui.tabs.indexOf(ui.warningPage)
         first = Audit(
@@ -155,7 +159,6 @@ class GuiTest(unittest.TestCase):
             self.assertIn(
                 "Предупреждений: 1", self.window.statusBar().currentMessage()
             )
-            tabs = ui.tabs.tabBar()
             self.assertGreater(tabs.width(), tabs.tabRect(6).right())
 
             self.now += self.window.settings.interval * 60
