@@ -47,7 +47,7 @@ def _ip_json(*arguments: str) -> list[dict]:
     """
     try:
         result = subprocess.run(
-            ["ip", "-j", "-4", *arguments],
+            ["ip", "-j", *arguments],
             capture_output=True,
             text=True,
             timeout=3,
@@ -86,7 +86,7 @@ def list_interfaces() -> list[Interface]:
     """
     try:
         interfaces = _ip_json("addr", "show", "up")
-        routes = _ip_json("route", "show", "default")
+        routes = _ip_json("-4", "route", "show", "default")
         gateways = {}
         for route in sorted(routes, key=lambda route: route.get("metric", 0)):
             if "dev" in route and "gateway" in route:

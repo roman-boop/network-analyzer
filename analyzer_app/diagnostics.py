@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from ipaddress import IPv4Network, ip_address, ip_network
 from time import monotonic
 
-from .models import Audit, Device
+from .models import Audit, Device, Interface
 from .network import list_interfaces, local_socket
 
 TIMEOUT = 2
@@ -128,16 +128,47 @@ def _tls(sock: socket.socket, device: Device) -> str:
         ValueError: Сервер не предъявил сертификат.
         RuntimeError: Срок действия не удалось прочитать через OpenSSL.
     """
-    # Для просмотра срока годности принимаем и самоподписанный сертификат.
+    certificate = _peer_certificate(sock, device.hostname or device.ip)
+    expires_at = _certificate_expiry(certificate)
+    return f"Срок действия до {expires_at:%d.%m.%Y %H:%M:%S UTC}."
+
+
+def _peer_certificate(sock: socket.socket, name: str) -> bytes:
+    """Читает сертификат без проверки доверия и без передачи HTTP-данных.
+
+    Args:
+        sock: Подключённый TCP-сокет.
+        name: Имя сервиса для SNI.
+
+    Returns:
+        Сертификат сервиса в DER.
+
+    Raises:
+        OSError: Не удалось выполнить TLS-рукопожатие.
+        ValueError: Сервер не предъявил сертификат.
+    """
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     context.check_hostname = False
     context.verify_mode = ssl.CERT_NONE
-    with context.wrap_socket(
-        sock, server_hostname=device.hostname or device.ip
-    ) as secure:
+    with context.wrap_socket(sock, server_hostname=name) as secure:
         certificate = secure.getpeercert(binary_form=True)
     if not certificate:
         raise ValueError("Сервис не прислал TLS-сертификат.")
+    return certificate
+
+
+def _certificate_expiry(certificate: bytes) -> datetime:
+    """Возвращает срок действия DER-сертификата в UTC.
+
+    Args:
+        certificate: Сертификат в DER.
+
+    Returns:
+        Дата окончания действия.
+
+    Raises:
+        RuntimeError: OpenSSL недоступен или не смог прочитать дату.
+    """
     try:
         result = subprocess.run(
             ["openssl", "x509", "-inform", "DER", "-noout", "-enddate"],
@@ -161,7 +192,7 @@ def _tls(sock: socket.socket, device: Device) -> str:
         )
     except (ValueError, OverflowError, OSError) as error:
         raise RuntimeError("Некорректная дата в сертификате.") from error
-    return f"Срок действия до {expires_at:%d.%m.%Y %H:%M:%S UTC}."
+    return expires_at
 
 
 def diagnose(audit: Audit, device: Device, port: int, kind: str) -> str:
@@ -183,6 +214,44 @@ def diagnose(audit: Audit, device: Device, port: int, kind: str) -> str:
     """
     if kind not in {"http", "tls", "ssh"}:
         raise ValueError("Неизвестный вид диагностики.")
+    scanned_device, interface = _local_device(audit, device, port)
+
+    try:
+        with local_socket(interface, TIMEOUT) as sock:
+            sock.connect((scanned_device.ip, port))
+            if kind == "http":
+                result = _http(sock, scanned_device, port)
+            elif kind == "tls":
+                result = _tls(sock, scanned_device)
+            else:
+                result = _ssh(sock)
+    except TimeoutError as error:
+        raise RuntimeError("Сервис не ответил вовремя.") from error
+    except OSError as error:
+        raise RuntimeError(f"Ошибка соединения: {error}") from error
+
+    return "".join(
+        char for char in result if char.isprintable() or char in "\n\t"
+    )
+
+
+def _local_device(
+    audit: Audit, device: Device, port: int | None = None
+) -> tuple[Device, Interface]:
+    """Находит устройство аудита и проверяет подключение его подсети.
+
+    Args:
+        audit: Завершённый локальный аудит.
+        device: Выбранное устройство.
+        port: Если задан, порт должен быть отмечен открытым в аудите.
+
+    Returns:
+        Устройство из аудита и соответствующий активный интерфейс.
+
+    Raises:
+        ValueError: Устройство отсутствует или подсеть недоступна.
+        RuntimeError: Не удалось получить список интерфейсов.
+    """
     scanned_device = next(
         (
             item
@@ -191,12 +260,15 @@ def diagnose(audit: Audit, device: Device, port: int, kind: str) -> str:
         ),
         None,
     )
-    if scanned_device is None or not any(
+    if scanned_device is None:
+        raise ValueError(
+            "Выберите устройство из результатов аудита."
+        )
+
+    if port is not None and not any(
         item.number == port for item in scanned_device.open_ports()
     ):
-        raise ValueError(
-            "Выберите устройство и открытый порт из результатов аудита."
-        )
+        raise ValueError("Выберите открытый порт из результатов аудита.")
 
     subnet = ip_network(audit.subnet)
     if not isinstance(subnet, IPv4Network) or subnet.num_addresses > 256:
@@ -219,20 +291,4 @@ def diagnose(audit: Audit, device: Device, port: int, kind: str) -> str:
             "Подсеть аудита больше не подключена к выбранному интерфейсу."
         )
 
-    try:
-        with local_socket(interface, TIMEOUT) as sock:
-            sock.connect((scanned_device.ip, port))
-            if kind == "http":
-                result = _http(sock, scanned_device, port)
-            elif kind == "tls":
-                result = _tls(sock, scanned_device)
-            else:
-                result = _ssh(sock)
-    except TimeoutError as error:
-        raise RuntimeError("Сервис не ответил вовремя.") from error
-    except OSError as error:
-        raise RuntimeError(f"Ошибка соединения: {error}") from error
-
-    return "".join(
-        char for char in result if char.isprintable() or char in "\n\t"
-    )
+    return scanned_device, interface
