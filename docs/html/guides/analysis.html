@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Анализ результатов &#8212; документация Анализатор сети </title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="next" title="Запуск и хранение" href="system.html" />
+    <link rel="prev" title="Сканирование сети" href="scanner.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Анализ результатов<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Программа сравнивает отчёты для одной подсети и интерфейса. Изменения IP,
+MAC и состояния портов появляются в журнале. Исчезновение устройства
+подтверждается после двух проверок без него.</p>
+<p>На вкладке <strong>Предупреждения</strong> видны IP, порт, уровень и причина. Список
+можно фильтровать по уровню. При смене MAC или нескольких ответах за один
+IP сверьте устройство с таблицей DHCP и инвентарём учебной сети.</p>
+<p>На вкладке <strong>Настройки</strong> задайте тип устройства и разрешённые порты по MAC.
+После сохранения предупреждения пересчитываются по открытому отчёту.
+Пустой список портов оставляет общие правила анализа.</p>
+<p><code class="docutils literal notranslate"><span class="pre">changes.py</span></code> сравнивает аудиты, <code class="docutils literal notranslate"><span class="pre">rules.py</span></code> формирует предупреждения,
+а <code class="docutils literal notranslate"><span class="pre">advice.py</span></code> готовит рекомендации по UFW. См. <a class="reference internal" href="../analysis.html"><span class="doc">Участник 2. Анализ</span></a>.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Анализатор сети</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Руководство</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="scanner.html">Сканирование сети</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Анализ результатов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system.html">Запуск и хранение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Графический интерфейс</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../scanner.html">Участник 1. Сканирование</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis.html">Участник 2. Анализ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../system.html">Участник 3. Хранение и мониторинг</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui.html">Участник 4. Интерфейс</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="scanner.html" title="предыдущая глава">Сканирование сети</a></li>
+      <li>Next: <a href="system.html" title="следующая глава">Запуск и хранение</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
