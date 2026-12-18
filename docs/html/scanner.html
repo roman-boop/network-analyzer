@@ -16,7 +16,7 @@
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
     <link rel="next" title="Участник 2. Анализ" href="analysis.html" />
-    <link rel="prev" title="Графический интерфейс" href="guides/gui.html" />
+    <link rel="prev" title="Проверка на двух виртуальных машинах" href="lab.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -1000,6 +1000,52 @@ unknown при тайм-ауте, отмене или сетевой ошибк�
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._peer_certificate">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_peer_certificate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sock</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._peer_certificate" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает сертификат без проверки доверия и без передачи HTTP-данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sock</strong> (<em>socket</em>) – Подключённый TCP-сокет.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Имя сервиса для SNI.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сертификат сервиса в DER.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>OSError</strong> – Не удалось выполнить TLS-рукопожатие.</p></li>
+<li><p><strong>ValueError</strong> – Сервер не предъявил сертификат.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._certificate_expiry">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_certificate_expiry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">certificate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._certificate_expiry" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает срок действия DER-сертификата в UTC.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>certificate</strong> (<em>bytes</em>) – Сертификат в DER.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Дата окончания действия.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – OpenSSL недоступен или не смог прочитать дату.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>datetime</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="analyzer_app.diagnostics.diagnose">
 <span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">diagnose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics.diagnose" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Запрашивает диагностические сведения у найденного сервиса.</p>
@@ -1024,6 +1070,33 @@ unknown при тайм-ауте, отмене или сетевой ошибк�
 </dd>
 <dt class="field-even">Тип результата<span class="colon">:</span></dt>
 <dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._local_device">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_local_device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._local_device" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит устройство аудита и проверяет подключение его подсети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Завершённый локальный аудит.</p></li>
+<li><p><strong>device</strong> (<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Выбранное устройство.</p></li>
+<li><p><strong>port</strong> (<em>int</em><em> | </em><em>None</em>) – Если задан, порт должен быть отмечен открытым в аудите.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Устройство из аудита и соответствующий активный интерфейс.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – Устройство отсутствует или подсеть недоступна.</p></li>
+<li><p><strong>RuntimeError</strong> – Не удалось получить список интерфейсов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>, <a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1063,6 +1136,7 @@ unknown при тайм-ауте, отмене или сетевой ошибк�
 <li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lab.html">Проверка на двух виртуальных машинах</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
 <ul class="current">
@@ -1076,7 +1150,7 @@ unknown при тайм-ауте, отмене или сетевой ошибк�
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
-      <li>Previous: <a href="guides/gui.html" title="предыдущая глава">Графический интерфейс</a></li>
+      <li>Previous: <a href="lab.html" title="предыдущая глава">Проверка на двух виртуальных машинах</a></li>
       <li>Next: <a href="analysis.html" title="следующая глава">Участник 2. Анализ</a></li>
   </ul></li>
 </ul>

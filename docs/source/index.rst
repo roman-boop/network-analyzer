@@ -11,6 +11,7 @@
    guides/analysis
    guides/system
    guides/gui
+   lab
 
 .. toctree::
    :caption: Справка по коду
