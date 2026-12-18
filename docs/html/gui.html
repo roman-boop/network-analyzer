@@ -290,7 +290,7 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="analyzer_app.map_view.DeviceDialog">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">DeviceDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnose</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog" title="Ссылка на это определение">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.map_view.</span></span><span class="sig-name descname"><span class="pre">DeviceDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diagnose</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_service</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Карточка устройства со сведениями об адресах, портах и рисках.</p>
 <p>Подготовить карточку и выбор ручной диагностики.</p>
 <dl class="field-list simple">
@@ -299,10 +299,25 @@
 <li><p><strong>device</strong> – Результат аудита выбранного устройства.</p></li>
 <li><p><strong>warnings</strong> – Предупреждения, относящиеся к устройству.</p></li>
 <li><p><strong>diagnose</strong> – Функция диагностики с номером порта и видом проверки.</p></li>
+<li><p><strong>check_service</strong> – Функция проверки имени, TLS-порта и DNS-сервера.</p></li>
 <li><p><strong>parent</strong> – Родительский виджет Qt.</p></li>
 </ul>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.map_view.DeviceDialog.ask_service">
+<span class="sig-name descname"><span class="pre">ask_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_service</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog.ask_service" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает параметры DNS и TLS и передаёт их на проверку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – Устройство с известным именем и результатами сканирования.</p></li>
+<li><p><strong>check_service</strong> – Функция, принимающая имя, порт и DNS-сервер.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="analyzer_app.map_view.DeviceDialog.staticMetaObject">
 <span class="sig-name descname"><span class="pre">staticMetaObject</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PySide6.QtCore.QMetaObject(&quot;DeviceDialog&quot;</span> <span class="pre">inherits</span> <span class="pre">&quot;QDialog&quot;:</span> <span class="pre">)</span></span><a class="headerlink" href="#analyzer_app.map_view.DeviceDialog.staticMetaObject" title="Ссылка на это определение">¶</a></dt>
@@ -732,6 +747,20 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.run_diagnostic">
+<span class="sig-name descname"><span class="pre">run_diagnostic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.run_diagnostic" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает одну ручную проверку в фоновом потоке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> – Подпись адресата для строки состояния.</p></li>
+<li><p><strong>operation</strong> – Функция, возвращающая текст результата.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="analyzer_app.gui.MainWindow.show_diagnosis">
 <span class="sig-name descname"><span class="pre">show_diagnosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.gui.MainWindow.show_diagnosis" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Открыть окно ответа ручной диагностики.</p>
@@ -951,6 +980,7 @@
 <li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lab.html">Проверка на двух виртуальных машинах</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
 <ul class="current">

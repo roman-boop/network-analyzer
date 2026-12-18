@@ -67,6 +67,8 @@
 </li>
       <li><a href="system.html#analyzer_app.cli._ask_plan">_ask_plan() (в модуле analyzer_app.cli)</a>
 </li>
+      <li><a href="scanner.html#analyzer_app.diagnostics._certificate_expiry">_certificate_expiry() (в модуле analyzer_app.diagnostics)</a>
+</li>
       <li><a href="scanner.html#analyzer_app.scanner._connect">_connect() (в модуле analyzer_app.scanner)</a>
 </li>
       <li><a href="system.html#analyzer_app.storage._csv_text">_csv_text() (в модуле analyzer_app.storage)</a>
@@ -74,6 +76,10 @@
       <li><a href="system.html#analyzer_app.storage._data_directory">_data_directory() (в модуле analyzer_app.storage)</a>
 </li>
       <li><a href="system.html#analyzer_app.storage._decode_audit">_decode_audit() (в модуле analyzer_app.storage)</a>
+</li>
+      <li><a href="analysis.html#analyzer_app.service_check._dns_name">_dns_name() (в модуле analyzer_app.service_check)</a>
+</li>
+      <li><a href="analysis.html#analyzer_app.service_check._dns_result">_dns_result() (в модуле analyzer_app.service_check)</a>
 </li>
       <li><a href="system.html#analyzer_app.storage._encode_dataclass">_encode_dataclass() (в модуле analyzer_app.storage)</a>
 </li>
@@ -89,13 +95,17 @@
 </li>
       <li><a href="analysis.html#analyzer_app.advice._listener_family">_listener_family() (в модуле analyzer_app.advice)</a>
 </li>
-      <li><a href="analysis.html#analyzer_app.advice._matches">_matches() (в модуле analyzer_app.advice)</a>
+      <li><a href="scanner.html#analyzer_app.diagnostics._local_device">_local_device() (в модуле analyzer_app.diagnostics)</a>
 </li>
-      <li><a href="system.html#analyzer_app.firewall._parse_sockets">_parse_sockets() (в модуле analyzer_app.firewall)</a>
+      <li><a href="analysis.html#analyzer_app.advice._matches">_matches() (в модуле analyzer_app.advice)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="system.html#analyzer_app.firewall._parse_sockets">_parse_sockets() (в модуле analyzer_app.firewall)</a>
+</li>
       <li><a href="system.html#analyzer_app.firewall._parse_ufw">_parse_ufw() (в модуле analyzer_app.firewall)</a>
+</li>
+      <li><a href="scanner.html#analyzer_app.diagnostics._peer_certificate">_peer_certificate() (в модуле analyzer_app.diagnostics)</a>
 </li>
       <li><a href="analysis.html#analyzer_app.changes._port_changes">_port_changes() (в модуле analyzer_app.changes)</a>
 </li>
@@ -120,6 +130,8 @@
       <li><a href="scanner.html#analyzer_app.diagnostics._ssh_line">_ssh_line() (в модуле analyzer_app.diagnostics)</a>
 </li>
       <li><a href="scanner.html#analyzer_app.diagnostics._tls">_tls() (в модуле analyzer_app.diagnostics)</a>
+</li>
+      <li><a href="analysis.html#analyzer_app.service_check._tls_result">_tls_result() (в модуле analyzer_app.service_check)</a>
 </li>
       <li><a href="system.html#analyzer_app.firewall._ufw">_ufw() (в модуле analyzer_app.firewall)</a>
 </li>
@@ -209,8 +221,6 @@
         <li><a href="gui.html#module-analyzer_app.gui">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     analyzer_app.map_view
 
@@ -218,6 +228,8 @@
         <li><a href="gui.html#module-analyzer_app.map_view">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     analyzer_app.models
 
@@ -254,6 +266,13 @@
 </li>
       </ul></li>
       <li>
+    analyzer_app.service_check
+
+      <ul>
+        <li><a href="analysis.html#module-analyzer_app.service_check">module</a>
+</li>
+      </ul></li>
+      <li>
     analyzer_app.services
 
       <ul>
@@ -283,6 +302,8 @@
       </ul></li>
       <li><a href="analysis.html#analyzer_app.advice.AccessPlan.apply">apply (атрибут analyzer_app.advice.AccessPlan)</a>
 </li>
+      <li><a href="gui.html#analyzer_app.map_view.DeviceDialog.ask_service">ask_service() (метод analyzer_app.map_view.DeviceDialog)</a>
+</li>
       <li><a href="scanner.html#analyzer_app.models.Audit">Audit (класс в analyzer_app.models)</a>
 </li>
       <li><a href="scanner.html#analyzer_app.network.audit_network">audit_network() (в модуле analyzer_app.network)</a>
@@ -310,6 +331,8 @@
       <li><a href="gui.html#analyzer_app.workers.Task.cancelled">cancelled (атрибут analyzer_app.workers.Task)</a>
 </li>
       <li><a href="scanner.html#analyzer_app.models.Change">Change (класс в analyzer_app.models)</a>
+</li>
+      <li><a href="analysis.html#analyzer_app.service_check.check_service">check_service() (в модуле analyzer_app.service_check)</a>
 </li>
       <li><a href="gui.html#analyzer_app.gui.MainWindow.closeEvent">closeEvent() (метод analyzer_app.gui.MainWindow)</a>
 </li>
@@ -557,6 +580,8 @@
 </li>
         <li><a href="scanner.html#module-analyzer_app.scanner">analyzer_app.scanner</a>
 </li>
+        <li><a href="analysis.html#module-analyzer_app.service_check">analyzer_app.service_check</a>
+</li>
         <li><a href="analysis.html#module-analyzer_app.services">analyzer_app.services</a>
 </li>
         <li><a href="system.html#module-analyzer_app.storage">analyzer_app.storage</a>
@@ -676,10 +701,10 @@
 </li>
       <li><a href="gui.html#analyzer_app.gui.MainWindow.refresh_warnings">refresh_warnings() (метод analyzer_app.gui.MainWindow)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="gui.html#analyzer_app.gui.MainWindow.render_history">render_history() (метод analyzer_app.gui.MainWindow)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="gui.html#analyzer_app.gui.MainWindow.render_warnings">render_warnings() (метод analyzer_app.gui.MainWindow)</a>
 </li>
       <li><a href="gui.html#analyzer_app.map_view.PortTableModel.rowCount">rowCount() (метод analyzer_app.map_view.PortTableModel)</a>
@@ -689,6 +714,8 @@
       <li><a href="gui.html#analyzer_app.workers.Task.run">run() (метод analyzer_app.workers.Task)</a>
 </li>
       <li><a href="system.html#analyzer_app.cli.run_cli">run_cli() (в модуле analyzer_app.cli)</a>
+</li>
+      <li><a href="gui.html#analyzer_app.gui.MainWindow.run_diagnostic">run_diagnostic() (метод analyzer_app.gui.MainWindow)</a>
 </li>
       <li><a href="gui.html#analyzer_app.gui.run_gui">run_gui() (в модуле analyzer_app.gui)</a>
 </li>
@@ -874,6 +901,7 @@
 <li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lab.html">Проверка на двух виртуальных машинах</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
 <ul>

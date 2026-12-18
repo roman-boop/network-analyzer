@@ -396,6 +396,115 @@
 </dd></dl>
 
 </section>
+<section id="dns-tls">
+<h2>Диагностика DNS и TLS<a class="headerlink" href="#dns-tls" title="Ссылка на этот заголовок">¶</a></h2>
+<p>В карточке найденного устройства нажмите <strong>Проверить сервис</strong> и введите его
+доменное имя, например <code class="docutils literal notranslate"><span class="pre">demo.test</span></code>. Программа запрашивает IPv4-записи A
+через системный DNS. При необходимости укажите IPv4-адрес DNS-сервера в
+локальной подсети. В результате отображаются сервер, время ответа и
+совпадение полученных адресов с IP выбранного устройства.</p>
+<p>Для проверки сертификата задайте порт TLS, например 443 или 8443. Анализатор
+подключится к IP из карточки и использует введённое имя для SNI и проверки
+сертификата по системному хранилищу доверия. При отказе проверки он покажет
+причину и попробует прочитать срок действия предъявленного сертификата.
+Выберите <strong>Только DNS</strong> (порт 0), если сертификат проверять не нужно.</p>
+<p id="module-analyzer_app.service_check">Ручная проверка DNS и сертификата выбранного локального устройства.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.service_check._dns_name">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.service_check.</span></span><span class="sig-name descname"><span class="pre">_dns_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.service_check._dns_name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет имя и переводит международные метки в ASCII для DNS и SNI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>str</em>) – Доменное имя из карточки сервиса.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Нормализованное имя без завершающей точки.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Введён IP, URL или недопустимое доменное имя.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.service_check._dns_result">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.service_check.</span></span><span class="sig-name descname"><span class="pre">_dns_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.service_check._dns_result" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает IPv4-записи A и сравнивает ответ с выбранным IP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Нормализованное имя сервиса.</p></li>
+<li><p><strong>expected</strong> (<em>str</em>) – IP выбранного устройства.</p></li>
+<li><p><strong>server</strong> (<em>str</em>) – Явно заданный DNS-сервер или пустая строка.</p></li>
+<li><p><strong>source</strong> (<em>str</em><em> | </em><em>None</em>) – Исходный IPv4-адрес для запроса к явному серверу.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Адрес ответившего сервера, время ответа и результат сравнения
+либо описание ошибки DNS.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.service_check._tls_result">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.service_check.</span></span><span class="sig-name descname"><span class="pre">_tls_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.service_check._tls_result" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет доверие, имя и срок действия TLS-сертификата.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Интерфейс, на котором найдено устройство.</p></li>
+<li><p><strong>ip</strong> (<em>str</em>) – IPv4-адрес устройства.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – TCP-порт HTTPS.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Имя для SNI и проверки сертификата.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Результат TCP-соединения и сведения о сертификате.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.service_check.check_service">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.service_check.</span></span><span class="sig-name descname"><span class="pre">check_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dns_server</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.service_check.check_service" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет DNS и, по запросу, TLS одного устройства из аудита.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Завершённый аудит локальной IPv4-подсети.</p></li>
+<li><p><strong>device</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Выбранное устройство из аудита.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Доменное имя сервиса.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Порт для TLS, либо 0, чтобы проверить только DNS.</p></li>
+<li><p><strong>dns_server</strong> (<em>str</em>) – IPv4 локального DNS-сервера или пустая строка для
+использования системной конфигурации.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текст диагностики с отдельными результатами каждого этапа.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – Неверное имя, порт, сервер или область аудита.</p></li>
+<li><p><strong>RuntimeError</strong> – Не удалось получить сведения об интерфейсах.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -430,6 +539,7 @@
 <li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lab.html">Проверка на двух виртуальных машинах</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
 <ul class="current">
