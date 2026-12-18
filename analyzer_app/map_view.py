@@ -9,6 +9,8 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
+    QDialogButtonBox,
+    QFormLayout,
     QGraphicsEllipseItem,
     QGraphicsScene,
     QGraphicsSimpleTextItem,
@@ -16,8 +18,10 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QLineEdit,
     QPlainTextEdit,
     QPushButton,
+    QSpinBox,
     QTableView,
     QVBoxLayout,
 )
@@ -227,13 +231,16 @@ class PortTableModel(QAbstractTableModel):
 class DeviceDialog(QDialog):
     """Карточка устройства со сведениями об адресах, портах и рисках."""
 
-    def __init__(self, device, warnings, diagnose, parent=None):
+    def __init__(
+        self, device, warnings, diagnose, parent=None, *, check_service=None
+    ):
         """Подготовить карточку и выбор ручной диагностики.
 
         Args:
             device: Результат аудита выбранного устройства.
             warnings: Предупреждения, относящиеся к устройству.
             diagnose: Функция диагностики с номером порта и видом проверки.
+            check_service: Функция проверки имени, TLS-порта и DNS-сервера.
             parent: Родительский виджет Qt.
         """
         super().__init__(parent)
@@ -302,3 +309,51 @@ class DeviceDialog(QDialog):
         for control in (method, target, check_port):
             diagnostics.addWidget(control)
         layout.addLayout(diagnostics)
+        if check_service is not None:
+            service = QPushButton("Проверить сервис")
+            service.clicked.connect(
+                partial(self.ask_service, device, check_service)
+            )
+            layout.addWidget(service)
+
+    def ask_service(self, device, check_service):
+        """Запрашивает параметры DNS и TLS и передаёт их на проверку.
+
+        Args:
+            device: Устройство с известным именем и результатами сканирования.
+            check_service: Функция, принимающая имя, порт и DNS-сервер.
+        """
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Проверка DNS и TLS")
+        form = QFormLayout(dialog)
+        name = QLineEdit(device.hostname or "")
+        name.setObjectName("serviceName")
+        name.setPlaceholderText("demo.test")
+        server = QLineEdit()
+        server.setObjectName("dnsServer")
+        server.setPlaceholderText("Системный DNS")
+        port = QSpinBox()
+        port.setRange(0, 65535)
+        port.setSpecialValueText("Только DNS")
+        open_ports = {item.number for item in device.open_ports()}
+        suggested_port = (
+            8443 if 443 not in open_ports and 8443 in open_ports else 443
+        )
+        port.setValue(suggested_port)
+        form.addRow("Имя сервиса", name)
+        form.addRow("DNS-сервер IPv4", server)
+        form.addRow("Порт TLS", port)
+        buttons = QDialogButtonBox()
+        start = buttons.addButton("Проверить", QDialogButtonBox.AcceptRole)
+        buttons.addButton("Отмена", QDialogButtonBox.RejectRole)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        start.setEnabled(bool(name.text().strip()))
+        name.textChanged.connect(
+            lambda value: start.setEnabled(bool(value.strip()))
+        )
+        name.setFocus()
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            check_service(name.text(), port.value(), server.text())
+        dialog.deleteLater()

@@ -30,6 +30,7 @@ from .network import list_interfaces, port_selection
 from .rules import analyze
 from .scanner import ScanCancelled, scan
 from .services import PROFILE_NAMES
+from .service_check import check_service
 from .storage import Settings, Storage, StorageError
 from .window import Window, fill_table
 from .workers import Task
@@ -685,6 +686,10 @@ class MainWindow(Window):
             warnings,
             lambda port, kind: self.start_diagnosis(audit, device, port, kind),
             self,
+            check_service=lambda name, port, server: self.run_diagnostic(
+                f"{device.ip} · {name.strip()}",
+                partial(check_service, audit, device, name, port, server),
+            ),
         )
         dialog.show()
 
@@ -697,15 +702,22 @@ class MainWindow(Window):
             port: Номер открытого TCP-порта для проверки.
             kind: Код операции HTTP, TLS или SSH.
         """
+        self.run_diagnostic(
+            f"{device.ip}:{port}", partial(diagnose, audit, device, port, kind)
+        )
+
+    def run_diagnostic(self, target, operation):
+        """Запускает одну ручную проверку в фоновом потоке.
+
+        Args:
+            target: Подпись адресата для строки состояния.
+            operation: Функция, возвращающая текст результата.
+        """
         if "diagnostic" in self.tasks:
             self.statusBar().showMessage("Диагностика уже запущена.", 5000)
             return
-        self.statusBar().showMessage(f"Диагностика {device.ip}:{port}…")
-        self.launch(
-            "diagnostic",
-            partial(diagnose, audit, device, port, kind),
-            self.show_diagnosis,
-        )
+        self.statusBar().showMessage(f"Диагностика {target}…")
+        self.launch("diagnostic", operation, self.show_diagnosis)
 
     @Slot(object)
     def show_diagnosis(self, result):
