@@ -8,7 +8,7 @@ import subprocess
 from .models import FirewallReport, FirewallRule, ListeningSocket
 
 _RULE = re.compile(
-    r"^\s*(.*?)\s{2,}((?:ALLOW|DENY|REJECT|LIMIT)(?: (?:IN|OUT|FWD))?)"
+    r"^\s*(.*?)\s+((?:ALLOW|DENY|REJECT|LIMIT)(?: (?:IN|OUT|FWD))?)"
     r"\s{2,}(.*?)\s*$"
 )
 

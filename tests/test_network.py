@@ -44,6 +44,13 @@ class NetworkTests(unittest.TestCase):
                 ),
             ],
         )
+        self.assertEqual(
+            [command.args[0] for command in run_ip.call_args_list],
+            [
+                ["ip", "-j", "addr", "show", "up"],
+                ["ip", "-j", "-4", "route", "show", "default"],
+            ],
+        )
 
     @patch("analyzer_app.network.subprocess.run")
     def test_cannot_read_interfaces_with_invalid_ip_output(self, run_ip):

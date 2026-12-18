@@ -22,6 +22,7 @@ To                         Action      From
 22/tcp                     ALLOW IN    Anywhere
 443/tcp (v6)               DENY IN     Anywhere (v6)
 8080/tcp                   LIMIT IN    192.168.10.0/24 # local
+10.77.112.10 8081/tcp on ens18 ALLOW IN    10.77.112.20
 """,
                 "",
             ),
@@ -43,6 +44,11 @@ LISTEN 0 32 0.0.0.0:22 0.0.0.0:*
                 FirewallRule("22/tcp", "ALLOW IN", "Anywhere"),
                 FirewallRule("443/tcp (v6)", "DENY IN", "Anywhere (v6)"),
                 FirewallRule("8080/tcp", "LIMIT IN", "192.168.10.0/24"),
+                FirewallRule(
+                    "10.77.112.10 8081/tcp on ens18",
+                    "ALLOW IN",
+                    "10.77.112.20",
+                ),
             ],
         )
         self.assertEqual(

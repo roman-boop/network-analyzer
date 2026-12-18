@@ -12,9 +12,13 @@ from unittest.mock import patch
 from PySide6.QtCore import QModelIndex, Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
+    QDialog,
     QFileDialog,
     QGraphicsSimpleTextItem,
+    QLineEdit,
     QPlainTextEdit,
+    QPushButton,
+    QSpinBox,
     QTableWidget,
 )
 
@@ -124,6 +128,10 @@ class GuiTest(unittest.TestCase):
     def test_monitoring_announces_findings_and_resets_badge(self):
         ui = self.window.ui
         self.window.resize(660, 480)
+        tabs = ui.tabs.tabBar()
+        font = tabs.font()
+        font.setPixelSize(16)
+        tabs.setFont(font)
         ui.tabs.setCurrentWidget(ui.monitorPage)
         warning_index = ui.tabs.indexOf(ui.warningPage)
         first = Audit(
@@ -151,7 +159,6 @@ class GuiTest(unittest.TestCase):
             self.assertIn(
                 "Предупреждений: 1", self.window.statusBar().currentMessage()
             )
-            tabs = ui.tabs.tabBar()
             self.assertGreater(tabs.width(), tabs.tabRect(6).right())
 
             self.now += self.window.settings.interval * 60
@@ -342,6 +349,38 @@ class GuiTest(unittest.TestCase):
         self.assertEqual(result.toPlainText(), "SSH-2.0-test")
         self.assertTrue(result.isReadOnly())
         result.close()
+
+    def test_service_check_from_device_card(self):
+        audit = Audit(
+            "2026-01-01", "eth0", INTERFACE.network, None, [23], [DEVICE]
+        )
+        self.window.audit = audit
+        self.window.show_device(DEVICE)
+        card = self.window.findChild(DeviceDialog)
+        button = next(
+            control for control in card.findChildren(QPushButton)
+            if control.text() == "Проверить сервис"
+        )
+
+        def enter_parameters():
+            dialog = card.findChild(QDialog)
+            dialog.findChild(QLineEdit, "serviceName").setText("demo.test")
+            dialog.findChild(QLineEdit, "dnsServer").setText(DEVICE.ip)
+            dialog.findChild(QSpinBox).setValue(8443)
+            dialog.accept()
+
+        with patch(
+            "analyzer_app.gui.check_service", return_value="DNS: OK"
+        ) as check:
+            QTimer.singleShot(0, enter_parameters)
+            button.click()
+            self.wait_for(lambda: not self.window.tasks)
+        check.assert_called_once_with(
+            audit, DEVICE, "demo.test", 8443, DEVICE.ip
+        )
+        self.assertEqual(
+            self.window.findChild(QPlainTextEdit).toPlainText(), "DNS: OK"
+        )
 
     def test_window_keeps_tabs_accessible_at_compact_width(self):
         self.assertEqual(self.window.width(), 840)
