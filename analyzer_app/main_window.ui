@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AnalyzerUi</class>
+ <widget class="QWidget" name="AnalyzerUi">
+  <layout class="QVBoxLayout" name="outerLayout">
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <widget class="QWidget" name="scanPage">
+      <attribute name="title">
+       <string>Сканирование</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="scanLayout">
+       <item>
+        <layout class="QHBoxLayout" name="interfacesLayout" stretch="0,1,0">
+         <item>
+          <widget class="QLabel" name="interfaceLabel">
+           <property name="text">
+            <string>Интерфейс</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="interfaceBox" />
+         </item>
+         <item>
+          <widget class="QPushButton" name="refreshInterfaces">
+           <property name="text">
+            <string>Обновить</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="subnetsLayout">
+         <item>
+          <widget class="QLabel" name="subnetLabel">
+           <property name="text">
+            <string>Подсеть IPv4</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="subnetEdit">
+           <property name="placeholderText">
+            <string>Например, 192.168.1.0/24</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subnetHint">
+           <property name="text">
+            <string>До 256 адресов</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="portsLayout">
+         <item>
+          <widget class="QLabel" name="modeLabel">
+           <property name="text">
+            <string>Порты</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="modeBox">
+           <property name="toolTip">
+            <string>Проверка всех TCP-портов может занять длительное время.</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="firstPortLabel">
+           <property name="text">
+            <string>От</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="firstPort">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>65535</number>
+           </property>
+           <property name="value">
+            <number>1</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lastPortLabel">
+           <property name="text">
+            <string>до</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="lastPort">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>65535</number>
+           </property>
+           <property name="value">
+            <number>1024</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="portSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="scanActionsLayout">
+         <item>
+          <widget class="QPushButton" name="startScan">
+           <property name="text">
+            <string>Сканировать</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stopScan">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Стоп</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QProgressBar" name="scanProgress">
+           <property name="value">
+            <number>0</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="scanState">
+         <property name="text">
+          <string>Выберите интерфейс и режим.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="deviceTable">
+         <column>
+          <property name="text">
+           <string>IP</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>MAC</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Имя узла</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>ARP, мс</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Открыто</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item alignment="Qt::AlignLeft">
+        <widget class="QPushButton" name="deviceDetails">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Карточка</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="mapPage">
+      <attribute name="title">
+       <string>Карта</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="mapLayout">
+       <item>
+        <widget class="QLabel" name="mapHint">
+         <property name="text">
+          <string>Нажмите на узел, чтобы открыть карточку.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGraphicsView" name="mapView" />
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="warningPage">
+      <attribute name="title">
+       <string>Предупреждения</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="warningLayout">
+       <item>
+        <layout class="QHBoxLayout" name="warningFilterLayout">
+         <item>
+          <widget class="QLabel" name="severityLabel">
+           <property name="text">
+            <string>Уровень</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="severityBox" />
+         </item>
+         <item>
+          <spacer name="severitySpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="warningTable">
+         <column>
+          <property name="text">
+           <string>Уровень</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>IP</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Порт</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Причина</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="warningState">
+         <property name="text">
+          <string>Предупреждения появятся после проверки.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="monitorPage">
+      <attribute name="title">
+       <string>Мониторинг</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="monitorLayout">
+       <item>
+        <layout class="QHBoxLayout" name="monitorActionsLayout">
+         <item>
+          <widget class="QLabel" name="intervalLabel">
+           <property name="text">
+            <string>Интервал</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="intervalBox" />
+         </item>
+         <item>
+          <widget class="QPushButton" name="toggleMonitor">
+           <property name="text">
+            <string>Включить мониторинг</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="monitorSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="monitorState">
+         <property name="text">
+          <string>Мониторинг выключен.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="eventTable">
+         <column>
+          <property name="text">
+           <string>Время аудита</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>IP</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Изменение</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="historyPage">
+      <attribute name="title">
+       <string>История</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="historyLayout">
+       <item>
+        <widget class="QTableWidget" name="historyTable">
+         <column>
+          <property name="text">
+           <string>Время аудита</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Интерфейс</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Подсеть</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Устройств</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Портов на узел</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="historyActionsLayout">
+         <item>
+          <widget class="QPushButton" name="openAudit">
+           <property name="text">
+            <string>Открыть отчёт</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="exportReport">
+           <property name="text">
+            <string>Экспорт…</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="historySpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="firewallPage">
+      <attribute name="title">
+       <string>Файрвол</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="firewallLayout">
+       <item>
+        <layout class="QHBoxLayout" name="firewallActionsLayout" stretch="0,1">
+         <item>
+          <widget class="QPushButton" name="refreshFirewall">
+           <property name="text">
+            <string>Обновить UFW</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="firewallState">
+           <property name="text">
+            <string>Проверка ещё не выполнена.</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="rulesLabel">
+         <property name="text">
+          <string>Правила UFW</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="ruleTable">
+         <column>
+          <property name="text">
+           <string>Назначение</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Действие</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Источник</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="socketActionsLayout" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="socketsLabel">
+           <property name="text">
+            <string>Локальные TCP-порты</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="scopeCommand">
+           <property name="text">
+            <string>Ограничить источник…</string>
+           </property>
+           <property name="toolTip">
+            <string>Подготовить запрет входящего IPv4-трафика к порту.</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="socketTable">
+         <column>
+          <property name="text">
+           <string>Адрес</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Порт</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="adviceLabel">
+         <property name="text">
+          <string>Рекомендации</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="adviceTable">
+         <column>
+          <property name="text">
+           <string>Рекомендация</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Команда</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item alignment="Qt::AlignLeft">
+        <widget class="QPushButton" name="copyCommand">
+         <property name="text">
+          <string>Скопировать команду</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="settingsPage">
+      <attribute name="title">
+       <string>Настройки</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="settingsLayout">
+       <item>
+        <widget class="QLabel" name="profileHint">
+         <property name="text">
+          <string>Выберите устройство или введите его MAC-адрес.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="profileLayout">
+         <item>
+          <widget class="QLabel" name="profileAddressLabel">
+           <property name="text">
+            <string>MAC</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="profileAddress">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="profileKindLabel">
+           <property name="text">
+            <string>Тип устройства</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="profileKind" />
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="allowedLayout">
+         <item>
+          <widget class="QLabel" name="allowedLabel">
+           <property name="text">
+            <string>Разрешённые порты</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="allowedEdit">
+           <property name="toolTip">
+            <string>Открытый порт вне заполненного списка вызовет предупреждение. При пустом списке действуют общие правила.</string>
+           </property>
+           <property name="placeholderText">
+            <string>Например, 22, 443. Пусто — общие правила</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="saveProfile">
+           <property name="text">
+            <string>Сохранить профиль</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="settingsState">
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="settingsSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>
