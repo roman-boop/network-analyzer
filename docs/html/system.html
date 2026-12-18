@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Участник 3. Хранение и мониторинг &#8212; документация Анализатор сети </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Участник 4. Интерфейс" href="gui.html" />
+    <link rel="prev" title="Участник 2. Анализ" href="analysis.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Участник 3. Хранение и мониторинг<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-analyzer_app.storage">
+<span id="id2"></span><h2>Хранение и экспорт<a class="headerlink" href="#module-analyzer_app.storage" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Локальная история аудитов, журнал событий и настройки.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="analyzer_app.storage.StorageError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">StorageError</span></span><a class="headerlink" href="#analyzer_app.storage.StorageError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Файл с данными не удалось прочитать или записать.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.storage.Settings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">Settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Settings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Настройки мониторинга и профилей устройств.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interval</strong> (<em>int</em>) – Интервал мониторинга в минутах.</p></li>
+<li><p><strong>profiles</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="scanner.html#analyzer_app.models.Profile" title="analyzer_app.models.Profile"><em>analyzer_app.models.Profile</em></a><em>]</em>) – Профили устройств по MAC-адресу в нижнем регистре.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>interval</strong> (<em>int</em>)</p></li>
+<li><p><strong>profiles</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="scanner.html#analyzer_app.models.Profile" title="analyzer_app.models.Profile"><em>Profile</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.storage.Settings.interval">
+<span class="sig-name descname"><span class="pre">interval</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#analyzer_app.storage.Settings.interval" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.storage.Settings.profiles">
+<span class="sig-name descname"><span class="pre">profiles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="scanner.html#analyzer_app.models.Profile" title="analyzer_app.models.Profile"><span class="pre">Profile</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.storage.Settings.profiles" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._data_directory">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_data_directory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._data_directory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Определяет каталог для файлов приложения по умолчанию.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Каталог приложения в XDG_DATA_HOME или ~/.local/share.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – Не найден домашний каталог для пути по умолчанию.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Path</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._resolved_path">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_resolved_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._resolved_path" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разрешает символические ссылки и сокращение домашнего каталога.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Path</em>) – Путь, заданный пользователем или выбранный по умолчанию.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Путь к файлу или каталогу, разрешённый относительно рабочего каталога.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Путь не удаётся разрешить.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Path</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._read_json">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_read_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._read_json" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает объект JSON в кодировке UTF-8.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Путь к файлу.</p></li>
+<li><p><strong>default</strong> (<em>dict</em>) – Данные для отсутствующего файла.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Словарь, прочитанный из файла или взятый из default.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Файл повреждён, недоступен или содержит не объект JSON.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._write">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_content</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._write" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Атомарно заменяет содержимое файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Путь к итоговому файлу.</p></li>
+<li><p><strong>write_content</strong> (<em>Callable</em><em>[</em><em>[</em><em>TextIO</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Функция, записывающая данные в открытый текстовый файл.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Каталог или файл недоступен либо данные неверного типа.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._encode_dataclass">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_encode_dataclass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._encode_dataclass" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Преобразует поля модели в словарь для кодировщика JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>object</em>) – Экземпляр класса данных приложения.</p></li>
+<li><p><strong>compact</strong> (<em>bool</em>) – Хранить состояния портов одной строкой в истории.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Словарь полей. При экспорте порты разворачиваются по устройствам.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TypeError</strong> – Значение не является экземпляром класса данных.</p></li>
+<li><p><strong>ValueError</strong> – Номера портов устройства не совпадают с планом аудита.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._write_json">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_write_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._write_json" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Записывает модель или контейнер в файл JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Путь к файлу.</p></li>
+<li><p><strong>data</strong> (<em>object</em>) – Данные, поддерживаемые JSON или представленные классами данных.</p></li>
+<li><p><strong>compact</strong> (<em>bool</em>) – Сжать формат внутренней истории вместо формата отчёта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Файл недоступен или данные нельзя представить в JSON.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._decode_audit">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_decode_audit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._decode_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Восстанавливает аудит с устройствами и результатами проверки портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em>) – Словарь с данными одного аудита.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Аудит на основе полученных данных.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KeyError</strong> – Отсутствует обязательное поле.</p></li>
+<li><p><strong>TypeError</strong> – Структура одного из полей не подходит для модели.</p></li>
+<li><p><strong>AttributeError</strong> – Устройство представлено не словарём.</p></li>
+<li><p><strong>ValueError</strong> – Запись состояний портов содержит неверные коды.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._read_reports">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_read_reports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._read_reports" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает историю аудитов и связанный журнал событий.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Path</em>) – Путь к общему файлу истории и журнала.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список аудитов и список пар из времени аудита и события.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Файл недоступен или содержимое не соответствует формату.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[list[<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>], list[tuple[str, <a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._csv_text">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_csv_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._csv_text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Готовит текстовое значение для открытия CSV в электронной таблице.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>str</em><em> | </em><em>None</em>) – Значение текстового поля или None.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текст с префиксом у потенциальной формулы или пустая строка.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.storage._write_csv">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">_write_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">audit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage._write_csv" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Записывает по одной строке на порт, включая устройства без портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> (<em>TextIO</em>) – Открытый текстовый файл для записи CSV.</p></li>
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Отчёт для экспорта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>OSError</strong> – Не удалось записать строку.</p></li>
+<li><p><strong>csv.Error</strong> – Данные нельзя представить в формате CSV.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.storage.</span></span><span class="sig-name descname"><span class="pre">Storage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reports_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Локальное хранилище истории, журнала событий и настроек.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>root</strong> – Каталог, в котором по умолчанию находятся файлы приложения.</p></li>
+<li><p><strong>reports_path</strong> – Путь к единому файлу с аудитами и событиями.</p></li>
+<li><p><strong>settings_path</strong> – Путь к настройкам.</p></li>
+<li><p><strong>lock_path</strong> – Путь к файлу блокировки, соседнему с файлом истории.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>root</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>reports_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>settings_path</strong> (<em>Path</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Выбирает пути без чтения или создания файлов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>root</strong> (<em>Path</em><em> | </em><em>None</em>) – Каталог данных. При None используется каталог приложения.</p></li>
+<li><p><strong>reports_path</strong> (<em>Path</em><em> | </em><em>None</em>) – Путь к истории и журналу вместо reports.json.</p></li>
+<li><p><strong>settings_path</strong> (<em>Path</em><em> | </em><em>None</em>) – Путь к настройкам вместо settings.json.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Путь недоступен или файлы имеют совпадающие пути.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.snapshot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает историю и журнал из одной версии файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Аудиты от старого к новому и пары из даты аудита и события.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – История недоступна или повреждена.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[list[<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>], list[tuple[str, <a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.history">
+<span class="sig-name descname"><span class="pre">history</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает доступную историю аудитов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Последние аудиты от самого старого к самому новому.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – История недоступна или повреждена.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.events">
+<span class="sig-name descname"><span class="pre">events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.events" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает журнал изменений сети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Пары из времени аудита и зарегистрированного события.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Файл с журналом недоступен или повреждён.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[tuple[str, <a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.record">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.record" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет завершённый аудит вместе с событиями.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Результат аудита, который следует добавить в историю.</p></li>
+<li><p><strong>changes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Change" title="analyzer_app.models.Change"><em>Change</em></a><em>]</em>) – События, обнаруженные в этом аудите.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – История повреждена либо запись невозможна.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.settings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Загружает интервал мониторинга и профили устройств.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Настройки из файла или значения по умолчанию.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Файл недоступен либо содержит неверные настройки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#analyzer_app.storage.Settings" title="analyzer_app.storage.Settings"><em>Settings</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.save_settings">
+<span class="sig-name descname"><span class="pre">save_settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.save_settings" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Записывает настройки в файл приложения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<a class="reference internal" href="#analyzer_app.storage.Settings" title="analyzer_app.storage.Settings"><em>Settings</em></a>) – Новые значения интервала и профилей устройств.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Не удалось записать файл настроек.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.storage.Storage.export">
+<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.storage.Storage.export" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Экспортирует аудит в JSON или CSV по расширению имени файла.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Результат аудита для сохранения.</p></li>
+<li><p><strong>path</strong> (<em>Path</em>) – Имя экспортируемого файла с расширением .json или .csv.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Путь недоступен, зарезервирован либо имеет другое
+    расширение.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.monitor">
+<span id="id3"></span><h2>Расписание аудитов<a class="headerlink" href="#module-analyzer_app.monitor" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Планирование повторных аудитов из потока интерфейса.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.monitor.</span></span><span class="sig-name descname"><span class="pre">Monitor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;built-in</span> <span class="pre">function</span> <span class="pre">monotonic&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Хранит состояние периодической проверки и её флаг отмены.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>running</strong> – Разрешены ли автоматические проверки.</p></li>
+<li><p><strong>busy</strong> – Выполняется ли аудит прямо сейчас.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>clock</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>float</em><em>]</em>)</p>
+</dd>
+</dl>
+<p>Создаёт выключенный мониторинг.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>clock</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>float</em><em>]</em>) – Функция монотонного времени в секундах.</p>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.busy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">busy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#analyzer_app.monitor.Monitor.busy" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает, идёт ли аудит.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, если начатый аудит ещё не завершён.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.enable">
+<span class="sig-name descname"><span class="pre">enable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interval</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor.enable" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Включает периодические проверки с заданным интервалом.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>interval</strong> (<em>int</em>) – Пауза между проверками в минутах.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Передан интервал вместо 1, 5, 15 или 30 минут.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor.disable" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выключает планирование новых автоматических проверок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.begin">
+<span class="sig-name descname"><span class="pre">begin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor.begin" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт флаг отмены для новой проверки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>force</strong> (<em>bool</em>) – Запустить вручную без ожидания интервала мониторинга.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Флаг отмены для новой проверки или None, если запуск недоступен.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Event</em> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor.finish" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отмечает окончание проверки и отсчитывает паузу с этого момента.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.monitor.Monitor.stop_scan">
+<span class="sig-name descname"><span class="pre">stop_scan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.monitor.Monitor.stop_scan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подаёт сигнал отмены текущей проверке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.firewall">
+<span id="id4"></span><h2>Локальный межсетевой экран<a class="headerlink" href="#module-analyzer_app.firewall" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Чтение локальных правил UFW и списка слушающих сокетов.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.firewall._run">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.firewall.</span></span><span class="sig-name descname"><span class="pre">_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.firewall._run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает системную команду чтения с предсказуемой локалью.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Имя утилиты для поиска в PATH.</p></li>
+<li><p><strong>*args</strong> (<em>str</em>) – Фиксированные аргументы команды чтения.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Завершившийся процесс с stdout и stderr в виде строк.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>FileNotFoundError</strong> – Утилита отсутствует в PATH.</p></li>
+<li><p><strong>OSError</strong> – Система не смогла запустить команду.</p></li>
+<li><p><strong>subprocess.CalledProcessError</strong> – Команда сообщила об ошибке.</p></li>
+<li><p><strong>subprocess.TimeoutExpired</strong> – Команда превысила лимит времени.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>CompletedProcess</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.firewall._parse_ufw">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.firewall.</span></span><span class="sig-name descname"><span class="pre">_parse_ufw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.firewall._parse_ufw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает статус и таблицу правил из вывода UFW.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output</strong> (<em>str</em>) – Стандартный вывод команды ufw status verbose.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код состояния, список распознанных правил и описание результата.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, list[<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>FirewallRule</em></a>], str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.firewall._ufw">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.firewall.</span></span><span class="sig-name descname"><span class="pre">_ufw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.firewall._ufw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает доступное состояние UFW для создания отчёта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Код состояния, распознанные правила и пояснение результата.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[str, list[<a class="reference internal" href="scanner.html#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>FirewallRule</em></a>], str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.firewall._parse_sockets">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.firewall.</span></span><span class="sig-name descname"><span class="pre">_parse_sockets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.firewall._parse_sockets" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Извлекает уникальные адреса и порты слушающих TCP-сокетов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output</strong> (<em>str</em>) – Стандартный вывод команды ss -H -ltn.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сокеты, отсортированные по порту и адресу.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="scanner.html#analyzer_app.models.ListeningSocket" title="analyzer_app.models.ListeningSocket"><em>ListeningSocket</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.firewall.inspect_firewall">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.firewall.</span></span><span class="sig-name descname"><span class="pre">inspect_firewall</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.firewall.inspect_firewall" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Составляет локальный отчёт по правилам UFW и TCP-сокетам.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Состояние UFW, доступные правила, сокеты и сообщения диагностики.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="scanner.html#analyzer_app.models.FirewallReport" title="analyzer_app.models.FirewallReport"><em>FirewallReport</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.cli">
+<span id="id5"></span><h2>Консольное меню<a class="headerlink" href="#module-analyzer_app.cli" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Консольный режим для запуска и выгрузки аудитов.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.cli._ask_plan">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.cli.</span></span><span class="sig-name descname"><span class="pre">_ask_plan</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.cli._ask_plan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает сетевой интерфейс, подсеть и диапазон TCP-портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Параметры нового аудита.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – Нет подходящего интерфейса или неверны параметры проверки.</p></li>
+<li><p><strong>RuntimeError</strong> – Не удалось получить список интерфейсов.</p></li>
+<li><p><strong>EOFError</strong> – Поток ввода завершился.</p></li>
+<li><p><strong>KeyboardInterrupt</strong> – Пользователь отменил ввод.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="scanner.html#analyzer_app.models.ScanPlan" title="analyzer_app.models.ScanPlan"><em>ScanPlan</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.cli._show_audit">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.cli.</span></span><span class="sig-name descname"><span class="pre">_show_audit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.cli._show_audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выводит устройства, события и предупреждения для аудита.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Отчёт для вывода в консоль.</p></li>
+<li><p><strong>history</strong> (<em>list</em><em>[</em><a class="reference internal" href="scanner.html#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a><em>]</em>) – Аудиты, выполненные до audit, от старого к новому.</p></li>
+<li><p><strong>storage</strong> (<a class="reference internal" href="#analyzer_app.storage.Storage" title="analyzer_app.storage.Storage"><em>Storage</em></a>) – Хранилище с текущими профилями устройств.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Не удалось прочитать настройки профилей.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.cli.run_cli">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.cli.</span></span><span class="sig-name descname"><span class="pre">run_cli</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">storage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.cli.run_cli" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает меню и обрабатывает ошибки действий пользователя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>storage</strong> (<a class="reference internal" href="#analyzer_app.storage.Storage" title="analyzer_app.storage.Storage"><em>Storage</em></a><em> | </em><em>None</em>) – Хранилище аудитов и настроек. При None используются пути
+приложения по умолчанию.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.storage.StorageError" title="analyzer_app.storage.StorageError"><strong>StorageError</strong></a> – Не удалось определить пути хранилища при запуске.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.__main__">
+<span id="id6"></span><h2>Запуск из командной строки<a class="headerlink" href="#module-analyzer_app.__main__" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Команда запуска графического приложения или консольного меню.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.__main__.main">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.__main__.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.__main__.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает выбранный режим с заданными путями к данным и форме.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Аргументы без имени программы. Если списка нет, читаются из
+командной строки.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 при успехе, 1 при ошибке запуска.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Код завершения приложения</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>SystemExit</strong> – Аргументы командной строки некорректны либо запрошена
+    справка.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Анализатор сети</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Руководство</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="guides/scanner.html">Сканирование сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="scanner.html">Участник 1. Сканирование</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Участник 2. Анализ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Участник 3. Хранение и мониторинг</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Участник 4. Интерфейс</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="analysis.html" title="предыдущая глава">Участник 2. Анализ</a></li>
+      <li>Next: <a href="gui.html" title="следующая глава">Участник 4. Интерфейс</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

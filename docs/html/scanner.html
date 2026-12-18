@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Участник 1. Сканирование &#8212; документация Анализатор сети </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Участник 2. Анализ" href="analysis.html" />
+    <link rel="prev" title="Графический интерфейс" href="guides/gui.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Участник 1. Сканирование<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-analyzer_app.models">
+<span id="id2"></span><h2>Модели данных<a class="headerlink" href="#module-analyzer_app.models" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Данные, которыми обмениваются модули приложения.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Interface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Interface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Interface" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сетевой интерфейс с локальным адресом.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Системное имя интерфейса.</p></li>
+<li><p><strong>address</strong> (<em>str</em>) – IPv4-адрес интерфейса.</p></li>
+<li><p><strong>network</strong> (<em>str</em>) – Подключённая IPv4-подсеть в формате CIDR.</p></li>
+<li><p><strong>gateway</strong> (<em>str</em><em> | </em><em>None</em>) – IPv4-адрес шлюза или None, если он неизвестен.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>address</strong> (<em>str</em>)</p></li>
+<li><p><strong>network</strong> (<em>str</em>)</p></li>
+<li><p><strong>gateway</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Interface.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Interface.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Interface.address">
+<span class="sig-name descname"><span class="pre">address</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Interface.address" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Interface.network">
+<span class="sig-name descname"><span class="pre">network</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Interface.network" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Interface.gateway">
+<span class="sig-name descname"><span class="pre">gateway</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Interface.gateway" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.ScanPlan">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">ScanPlan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.ScanPlan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Настройки одного аудита.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>analyzer_app.models.Interface</em></a>) – Выбранный локальный сетевой интерфейс.</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>) – Проверяемая IPv4-подсеть в формате CIDR.</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>) – Номера TCP-портов от 1 до 65535.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>)</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>)</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.ScanPlan.interface">
+<span class="sig-name descname"><span class="pre">interface</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><span class="pre">Interface</span></a></span><a class="headerlink" href="#analyzer_app.models.ScanPlan.interface" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.ScanPlan.subnet">
+<span class="sig-name descname"><span class="pre">subnet</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.ScanPlan.subnet" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.ScanPlan.ports">
+<span class="sig-name descname"><span class="pre">ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.ScanPlan.ports" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Port">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Port</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Port" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Результат проверки одного TCP-порта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>number</strong> (<em>int</em>) – Номер проверенного порта.</p></li>
+<li><p><strong>state</strong> (<em>str</em>) – Состояние порта: open, closed или unknown.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>number</strong> (<em>int</em>)</p></li>
+<li><p><strong>state</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Port.number">
+<span class="sig-name descname"><span class="pre">number</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#analyzer_app.models.Port.number" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Port.state">
+<span class="sig-name descname"><span class="pre">state</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Port.state" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.PortResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">PortResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numbers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.PortResults" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Хранит результаты проверки по одному символу на порт.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>numbers</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>) – Общий для устройств список номеров TCP-портов аудита.</p></li>
+<li><p><strong>states</strong> (<em>str</em>) – Состояния портов по порядку: o — открыт, c — закрыт,
+? — состояние не удалось определить.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>numbers</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>states</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.PortResults.numbers">
+<span class="sig-name descname"><span class="pre">numbers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.PortResults.numbers" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.PortResults.states">
+<span class="sig-name descname"><span class="pre">states</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.PortResults.states" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.PortResults._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#analyzer_app.models.PortResults._abc_impl" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Device">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hostname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latency_ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alternate_macs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Device" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Наблюдения об одном обнаруженном устройстве.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ip</strong> (<em>str</em>) – IPv4-адрес устройства.</p></li>
+<li><p><strong>mac</strong> (<em>str</em>) – MAC-адрес из первого корректного ответа ARP на этот IP.</p></li>
+<li><p><strong>hostname</strong> (<em>str</em><em> | </em><em>None</em>) – Имя узла или None, если определить имя не удалось.</p></li>
+<li><p><strong>latency_ms</strong> (<em>float</em><em> | </em><em>None</em>) – Задержка первого ответа ARP в миллисекундах или None.</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.Port" title="analyzer_app.models.Port"><em>analyzer_app.models.Port</em></a><em>] </em><em>| </em><a class="reference internal" href="#analyzer_app.models.PortResults" title="analyzer_app.models.PortResults"><em>analyzer_app.models.PortResults</em></a>) – Результаты проверок TCP-портов устройства.</p></li>
+<li><p><strong>alternate_macs</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>) – Другие MAC-адреса из ответов ARP на тот же IP
+за эту проверку.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ip</strong> (<em>str</em>)</p></li>
+<li><p><strong>mac</strong> (<em>str</em>)</p></li>
+<li><p><strong>hostname</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>latency_ms</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.Port" title="analyzer_app.models.Port"><em>Port</em></a><em>] </em><em>| </em><a class="reference internal" href="#analyzer_app.models.PortResults" title="analyzer_app.models.PortResults"><em>PortResults</em></a>)</p></li>
+<li><p><strong>alternate_macs</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.ip">
+<span class="sig-name descname"><span class="pre">ip</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Device.ip" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.mac">
+<span class="sig-name descname"><span class="pre">mac</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Device.mac" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.hostname">
+<span class="sig-name descname"><span class="pre">hostname</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Device.hostname" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.latency_ms">
+<span class="sig-name descname"><span class="pre">latency_ms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Device.latency_ms" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.ports">
+<span class="sig-name descname"><span class="pre">ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#analyzer_app.models.Port" title="analyzer_app.models.Port"><span class="pre">Port</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#analyzer_app.models.PortResults" title="analyzer_app.models.PortResults"><span class="pre">PortResults</span></a></span><a class="headerlink" href="#analyzer_app.models.Device.ports" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.alternate_macs">
+<span class="sig-name descname"><span class="pre">alternate_macs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.Device.alternate_macs" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.open_ports">
+<span class="sig-name descname"><span class="pre">open_ports</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Device.open_ports" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Перебирает только открытые порты устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Результат проверки с успешным TCP-подключением.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Iterator</em>[<a class="reference internal" href="#analyzer_app.models.Port" title="analyzer_app.models.Port"><em>Port</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="analyzer_app.models.Device.open_port_count">
+<span class="sig-name descname"><span class="pre">open_port_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Device.open_port_count" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Считает открытые порты устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Число портов с успешным TCP-подключением.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Audit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestamp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">devices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Audit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Завершённый сетевой аудит.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestamp</strong> (<em>str</em>) – Дата и время завершения аудита в формате ISO 8601.</p></li>
+<li><p><strong>interface</strong> (<em>str</em>) – Системное имя проверенного интерфейса.</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>) – Проверенная IPv4-подсеть в формате CIDR.</p></li>
+<li><p><strong>gateway</strong> (<em>str</em><em> | </em><em>None</em>) – IPv4-адрес шлюза в подсети или None.</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>) – Номера TCP-портов, выбранные для проверки.</p></li>
+<li><p><strong>devices</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>analyzer_app.models.Device</em></a><em>]</em>) – Список обнаруженных устройств с результатами проверок.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>timestamp</strong> (<em>str</em>)</p></li>
+<li><p><strong>interface</strong> (<em>str</em>)</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>)</p></li>
+<li><p><strong>gateway</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>devices</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Audit.timestamp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.interface">
+<span class="sig-name descname"><span class="pre">interface</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Audit.interface" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.subnet">
+<span class="sig-name descname"><span class="pre">subnet</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Audit.subnet" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.gateway">
+<span class="sig-name descname"><span class="pre">gateway</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Audit.gateway" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.ports">
+<span class="sig-name descname"><span class="pre">ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.Audit.ports" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Audit.devices">
+<span class="sig-name descname"><span class="pre">devices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><span class="pre">Device</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.Audit.devices" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Profile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_ports</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Profile" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Параметры анализа для конкретного устройства.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> (<em>str</em>) – Тип устройства: unknown, workstation, server или network.</p></li>
+<li><p><strong>allowed_ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>) – TCP-порты, допустимые по политике профиля.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>kind</strong> (<em>str</em>)</p></li>
+<li><p><strong>allowed_ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Profile.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></span><a class="headerlink" href="#analyzer_app.models.Profile.kind" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Profile.allowed_ports">
+<span class="sig-name descname"><span class="pre">allowed_ports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.Profile.allowed_ports" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Change">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Change</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Change" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Изменение, найденное при сравнении аудитов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> (<em>str</em>) – Код события для дальнейшего анализа.</p></li>
+<li><p><strong>mac</strong> (<em>str</em>) – MAC-адрес затронутого устройства.</p></li>
+<li><p><strong>ip</strong> (<em>str</em>) – IPv4-адрес затронутого устройства на момент события.</p></li>
+<li><p><strong>message</strong> (<em>str</em>) – Понятное пользователю описание события.</p></li>
+<li><p><strong>port</strong> (<em>int</em><em> | </em><em>None</em>) – Затронутый TCP-порт или None для событий об устройстве.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>kind</strong> (<em>str</em>)</p></li>
+<li><p><strong>mac</strong> (<em>str</em>)</p></li>
+<li><p><strong>ip</strong> (<em>str</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>port</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Change.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Change.kind" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Change.mac">
+<span class="sig-name descname"><span class="pre">mac</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Change.mac" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Change.ip">
+<span class="sig-name descname"><span class="pre">ip</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Change.ip" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Change.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Change.message" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Change.port">
+<span class="sig-name descname"><span class="pre">port</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Change.port" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Warning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Warning" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Предупреждение, сформированное по правилу анализа.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> (<em>str</em>) – Уровень: low, medium или high.</p></li>
+<li><p><strong>mac</strong> (<em>str</em>) – MAC-адрес затронутого устройства.</p></li>
+<li><p><strong>ip</strong> (<em>str</em>) – IPv4-адрес затронутого устройства.</p></li>
+<li><p><strong>message</strong> (<em>str</em>) – Пояснение причины предупреждения.</p></li>
+<li><p><strong>port</strong> (<em>int</em><em> | </em><em>None</em>) – Номер затронутого TCP-порта или None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>level</strong> (<em>str</em>)</p></li>
+<li><p><strong>mac</strong> (<em>str</em>)</p></li>
+<li><p><strong>ip</strong> (<em>str</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>port</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning.level">
+<span class="sig-name descname"><span class="pre">level</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Warning.level" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning.mac">
+<span class="sig-name descname"><span class="pre">mac</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Warning.mac" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning.ip">
+<span class="sig-name descname"><span class="pre">ip</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Warning.ip" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Warning.message" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Warning.port">
+<span class="sig-name descname"><span class="pre">port</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#analyzer_app.models.Warning.port" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallRule">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">FirewallRule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">destination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.FirewallRule" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Одна строка таблицы локальных правил UFW.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>destination</strong> (<em>str</em>) – Значение колонки To из состояния UFW.</p></li>
+<li><p><strong>action</strong> (<em>str</em>) – Действие и направление фильтрации из колонки Action.</p></li>
+<li><p><strong>source</strong> (<em>str</em>) – Значение колонки From из состояния UFW.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>destination</strong> (<em>str</em>)</p></li>
+<li><p><strong>action</strong> (<em>str</em>)</p></li>
+<li><p><strong>source</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallRule.destination">
+<span class="sig-name descname"><span class="pre">destination</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.FirewallRule.destination" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallRule.action">
+<span class="sig-name descname"><span class="pre">action</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.FirewallRule.action" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallRule.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.FirewallRule.source" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.ListeningSocket">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">ListeningSocket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.ListeningSocket" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Локальный TCP-сокет в состоянии LISTEN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> (<em>str</em>) – IP-адрес, на котором сокет принимает подключения.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер TCP-порта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>address</strong> (<em>str</em>)</p></li>
+<li><p><strong>port</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.ListeningSocket.address">
+<span class="sig-name descname"><span class="pre">address</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.ListeningSocket.address" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.ListeningSocket.port">
+<span class="sig-name descname"><span class="pre">port</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#analyzer_app.models.ListeningSocket.port" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">FirewallReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sockets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.FirewallReport" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Результат локальной проверки UFW и TCP-сокетов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>status</strong> (<em>str</em>) – Код состояния проверки UFW.</p></li>
+<li><p><strong>rules</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>analyzer_app.models.FirewallRule</em></a><em>]</em>) – Правила, прочитанные из таблицы UFW.</p></li>
+<li><p><strong>sockets</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.ListeningSocket" title="analyzer_app.models.ListeningSocket"><em>analyzer_app.models.ListeningSocket</em></a><em>]</em>) – Список слушающих TCP-сокетов.</p></li>
+<li><p><strong>message</strong> (<em>str</em>) – Дополнительные детали состояния и возможных ошибок.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>status</strong> (<em>str</em>)</p></li>
+<li><p><strong>rules</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><em>FirewallRule</em></a><em>]</em>)</p></li>
+<li><p><strong>sockets</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.ListeningSocket" title="analyzer_app.models.ListeningSocket"><em>ListeningSocket</em></a><em>]</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallReport.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.FirewallReport.status" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallReport.rules">
+<span class="sig-name descname"><span class="pre">rules</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#analyzer_app.models.FirewallRule" title="analyzer_app.models.FirewallRule"><span class="pre">FirewallRule</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.FirewallReport.rules" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallReport.sockets">
+<span class="sig-name descname"><span class="pre">sockets</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#analyzer_app.models.ListeningSocket" title="analyzer_app.models.ListeningSocket"><span class="pre">ListeningSocket</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#analyzer_app.models.FirewallReport.sockets" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.FirewallReport.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#analyzer_app.models.FirewallReport.message" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="analyzer_app.models.Advice">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.models.</span></span><span class="sig-name descname"><span class="pre">Advice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.models.Advice" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пояснение к локальному аудиту с возможным действием.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Переменные<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>) – Текст рекомендации пользователю.</p></li>
+<li><p><strong>command</strong> (<em>str</em>) – Команда для ручного запуска или пустая строка.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Параметры<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+<li><p><strong>command</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Advice.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#analyzer_app.models.Advice.message" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="analyzer_app.models.Advice.command">
+<span class="sig-name descname"><span class="pre">command</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#analyzer_app.models.Advice.command" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.network">
+<span id="id3"></span><h2>Подсети и интерфейсы<a class="headerlink" href="#module-analyzer_app.network" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Локальные интерфейсы, границы аудита и режимы проверки портов.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.network._ip_json">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.network.</span></span><span class="sig-name descname"><span class="pre">_ip_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arguments</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.network._ip_json" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает сведения у iproute2 в формате JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*arguments</strong> (<em>str</em>) – Подкоманда ip и её аргументы.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список объектов с результатом системной команды.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – Команда недоступна, завершилась ошибкой или её
+    результат имеет неожиданный формат.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.network.list_interfaces">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.network.</span></span><span class="sig-name descname"><span class="pre">list_interfaces</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.network.list_interfaces" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Получает активные Ethernet-интерфейсы с IPv4-адресом.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Одна запись на IPv4-адрес. При нескольких маршрутах по умолчанию
+выбирается шлюз маршрута с наименьшей метрикой.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – Не удалось прочитать интерфейсы или маршруты.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.network.audit_network">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.network.</span></span><span class="sig-name descname"><span class="pre">audit_network</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.network.audit_network" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет границы аудита по текущей конфигурации интерфейсов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Выбранный пользователем локальный интерфейс.</p></li>
+<li><p><strong>subnet</strong> (<em>str</em>) – IPv4-подсеть в формате CIDR, не больше 256 адресов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Подсеть, принадлежащая выбранному действующему интерфейсу.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – Подсеть или интерфейс не подходят для аудита.</p></li>
+<li><p><strong>RuntimeError</strong> – Не удалось прочитать текущие интерфейсы.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>IPv4Network</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.network.port_selection">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.network.</span></span><span class="sig-name descname"><span class="pre">port_selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.network.port_selection" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Строит список TCP-портов для режима проверки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mode</strong> (<em>str</em>) – Режим quick, standard, full или custom.</p></li>
+<li><p><strong>start</strong> (<em>int</em>) – Первый порт включительно в режиме custom.</p></li>
+<li><p><strong>end</strong> (<em>int</em>) – Последний порт включительно в режиме custom.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Отсортированные номера проверяемых TCP-портов.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Неизвестный режим или неверные границы.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.network.local_socket">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.network.</span></span><span class="sig-name descname"><span class="pre">local_socket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.network.local_socket" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт сокет для локального TCP-соединения.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Интерфейс и исходный IPv4-адрес для привязки сокета.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em>) – Тайм-аут операций сокета в секундах.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сокет, привязанный к указанному интерфейсу и адресу. Вызывающий
+код отвечает за его закрытие.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>OSError</strong> – Не удалось открыть, настроить или привязать сокет.</p></li>
+<li><p><strong>ValueError</strong> – Передан недопустимый тайм-аут.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>socket</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.discovery">
+<span id="id4"></span><h2>Обнаружение устройств<a class="headerlink" href="#module-analyzer_app.discovery" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Обнаружение устройств по ARP и получение имён через системный резолвер.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.discovery._hostname">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.discovery.</span></span><span class="sig-name descname"><span class="pre">_hostname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.discovery._hostname" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Получает имя IPv4-узла из системного резолвера.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ip</strong> (<em>str</em>) – IPv4-адрес из принятого ответа ARP.</p></li>
+<li><p><strong>cancel</strong> (<em>Event</em>) – Событие, при котором резолвер не запускается.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Первое полученное имя без псевдонимов или None при отмене,
+отсутствии записи, ошибке резолвера или тайм-ауте.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.discovery.discover">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.discovery.</span></span><span class="sig-name descname"><span class="pre">discover</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subnet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.discovery.discover" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ищет устройства через ARP на действующем интерфейсе.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Локальный интерфейс, проверенный по конфигурации ОС.</p></li>
+<li><p><strong>subnet</strong> (<em>IPv4Network</em>) – Часть его IPv4-сети размером не более 256 адресов.</p></li>
+<li><p><strong>cancel</strong> (<em>Event</em>) – Событие отмены запроса.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Устройства, отвечающие на ARP, отсортированные по IPv4-адресу.
+Первый корректный ответ задаёт MAC и задержку. Другие MAC-адреса
+для того же IP сохраняются в списке устройства.
+Без ответов или при ранней отмене возвращается пустой список.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – Подсеть не помещается в локальную IPv4-сеть.</p></li>
+<li><p><strong>RuntimeError</strong> – Нет Scapy или не удалось выполнить поиск ARP.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.scanner">
+<span id="tcp"></span><h2>Аудит и проверка TCP<a class="headerlink" href="#module-analyzer_app.scanner" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Один аудит: обнаружение устройств и параллельная проверка TCP.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="analyzer_app.scanner.ScanCancelled">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">analyzer_app.scanner.</span></span><span class="sig-name descname"><span class="pre">ScanCancelled</span></span><a class="headerlink" href="#analyzer_app.scanner.ScanCancelled" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Аудит прерван и не должен сохраняться в истории.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.scanner._connect">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.scanner.</span></span><span class="sig-name descname"><span class="pre">_connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.scanner._connect" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет доступность одного TCP-порта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Интерфейс, на котором выполняется подключение.</p></li>
+<li><p><strong>address</strong> (<em>str</em>) – IPv4-адрес обнаруженного устройства.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер проверяемого TCP-порта.</p></li>
+<li><p><strong>cancel</strong> (<em>Event</em>) – Событие, обозначающее отмену проверки.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>open при успешном соединении, closed при явном отказе или
+unknown при тайм-ауте, отмене или сетевой ошибке соединения.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>OSError</strong> – Не удалось настроить локальный сокет.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.scanner._scan_ports">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.scanner.</span></span><span class="sig-name descname"><span class="pre">_scan_ports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">devices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ports</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.scanner._scan_ports" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет выбранные порты и добавляет результаты устройствам.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>devices</strong> (<em>list</em><em>[</em><a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a><em>]</em>) – Устройства для проверки. Их списки портов обновляются.</p></li>
+<li><p><strong>ports</strong> (<em>list</em><em>[</em><em>int</em><em>]</em>) – Номера TCP-портов для каждого устройства.</p></li>
+<li><p><strong>interface</strong> (<a class="reference internal" href="#analyzer_app.models.Interface" title="analyzer_app.models.Interface"><em>Interface</em></a>) – Локальный интерфейс для подключений.</p></li>
+<li><p><strong>cancel</strong> (<em>Event</em>) – Событие для прекращения постановки новых задач в очередь.</p></li>
+<li><p><strong>progress</strong> (<em>Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Обработчик количества проверенных и всех пар
+устройство–порт или None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>OSError</strong> – Не удалось настроить локальный сокет.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.scanner.scan">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.scanner.</span></span><span class="sig-name descname"><span class="pre">scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.scanner.scan" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет обнаружение устройств и проверку их TCP-портов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>plan</strong> (<a class="reference internal" href="#analyzer_app.models.ScanPlan" title="analyzer_app.models.ScanPlan"><em>ScanPlan</em></a>) – Параметры локального аудита.</p></li>
+<li><p><strong>cancel</strong> (<em>Event</em><em> | </em><em>None</em>) – Событие отмены или None для запуска без внешней отмены.</p></li>
+<li><p><strong>progress</strong> (<em>Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Обработчик прогресса или None. Пара (0, 0) означает
+поиск устройств, затем передаются проверенные и все пары
+устройство–порт. При пустом списке устройств передаётся (1, 1).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Завершённый аудит с уникальными отсортированными портами.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#analyzer_app.scanner.ScanCancelled" title="analyzer_app.scanner.ScanCancelled"><strong>ScanCancelled</strong></a> – Вызывающий код запросил отмену.</p></li>
+<li><p><strong>ValueError</strong> – Недопустимая подсеть, интерфейс или список портов.</p></li>
+<li><p><strong>RuntimeError</strong> – Не удалось прочитать конфигурацию сети или начать
+    ARP-поиск.</p></li>
+<li><p><strong>OSError</strong> – Не удалось настроить сокет для локальной проверки.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-analyzer_app.diagnostics">
+<span id="id5"></span><h2>Диагностика сервисов<a class="headerlink" href="#module-analyzer_app.diagnostics" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Ручная проверка ответа сервиса из последнего аудита.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._reply">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_reply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sock</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finished</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deadline</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._reply" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает ответ сервиса с общим тайм-аутом и ограничением размера.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sock</strong> (<em>socket</em>) – Подключённый TCP-сокет.</p></li>
+<li><p><strong>finished</strong> (<em>Callable</em><em>[</em><em>[</em><em>bytes</em><em>]</em><em>, </em><em>bool</em><em>]</em>) – Предикат, проверяющий полноту полученного ответа.</p></li>
+<li><p><strong>deadline</strong> (<em>float</em>) – Предельное значение монотонных часов в секундах.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Полученный ответ вместе с байтами последнего блока чтения.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TimeoutError</strong> – Истёк тайм-аут чтения.</p></li>
+<li><p><strong>ValueError</strong> – Ответ оборвался или превысил лимит.</p></li>
+<li><p><strong>OSError</strong> – Ошибка сокета.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._http">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_http</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sock</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._http" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отправляет запрос HEAD и читает заголовки ответа.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sock</strong> (<em>socket</em>) – TCP-сокет, подключённый к проверяемому порту.</p></li>
+<li><p><strong>device</strong> (<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Устройство, чей адрес нужен для заголовка Host.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер проверяемого порта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строка состояния и заголовки HTTP с переводами строк LF.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TimeoutError</strong> – Сервер не ответил вовремя.</p></li>
+<li><p><strong>ValueError</strong> – Сервер не вернул ожидаемые HTTP-заголовки.</p></li>
+<li><p><strong>OSError</strong> – Ошибка сетевого соединения.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._ssh_line">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_ssh_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._ssh_line" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ищет завершённую строку идентификации SSH.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>bytes</em>) – Уже прочитанная часть ответа сервера.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строка с префиксом SSH- без перевода строки или пустые байты.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._ssh">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_ssh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sock</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._ssh" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает строку идентификации сервера SSH.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sock</strong> (<em>socket</em>) – TCP-сокет, подключённый к проверяемому порту.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строка идентификации без перевода строки.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TimeoutError</strong> – Сервер не ответил вовремя.</p></li>
+<li><p><strong>ValueError</strong> – В ответе нет завершённой строки идентификации.</p></li>
+<li><p><strong>OSError</strong> – Ошибка сетевого соединения.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics._tls">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">_tls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sock</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics._tls" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Читает дату окончания действия предъявленного сертификата.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sock</strong> (<em>socket</em>) – TCP-сокет, подключённый к проверяемому TLS-порту.</p></li>
+<li><p><strong>device</strong> (<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Устройство, имя или адрес которого используется для SNI.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Срок действия сертификата в UTC.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>OSError</strong> – Ошибка TLS-соединения.</p></li>
+<li><p><strong>ValueError</strong> – Сервер не предъявил сертификат.</p></li>
+<li><p><strong>RuntimeError</strong> – Срок действия не удалось прочитать через OpenSSL.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analyzer_app.diagnostics.diagnose">
+<span class="sig-prename descclassname"><span class="pre">analyzer_app.diagnostics.</span></span><span class="sig-name descname"><span class="pre">diagnose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#analyzer_app.diagnostics.diagnose" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает диагностические сведения у найденного сервиса.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>audit</strong> (<a class="reference internal" href="#analyzer_app.models.Audit" title="analyzer_app.models.Audit"><em>Audit</em></a>) – Завершённый аудит локальной IPv4-подсети.</p></li>
+<li><p><strong>device</strong> (<a class="reference internal" href="#analyzer_app.models.Device" title="analyzer_app.models.Device"><em>Device</em></a>) – Устройство из аудита.</p></li>
+<li><p><strong>port</strong> (<em>int</em>) – Номер TCP-порта, ранее отмеченного открытым.</p></li>
+<li><p><strong>kind</strong> (<em>str</em>) – Вид диагностики: http, tls или ssh.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>HTTP-заголовки, срок действия TLS-сертификата или строка SSH.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – Неизвестный вид диагностики, недопустимое устройство
+    или порт, неподходящая подсеть или неожиданный ответ сервиса.</p></li>
+<li><p><strong>RuntimeError</strong> – Ошибка системной команды или сетевого соединения.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Анализатор сети</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Руководство</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="guides/scanner.html">Сканирование сети</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/analysis.html">Анализ результатов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/system.html">Запуск и хранение</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/gui.html">Графический интерфейс</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Справка по коду</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Участник 1. Сканирование</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Участник 2. Анализ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system.html">Участник 3. Хранение и мониторинг</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">Участник 4. Интерфейс</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="guides/gui.html" title="предыдущая глава">Графический интерфейс</a></li>
+      <li>Next: <a href="analysis.html" title="следующая глава">Участник 2. Анализ</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
