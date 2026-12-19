@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPlainTextEdit,
+    QVBoxLayout,
 )
 
 from .advice import can_plan_local_block, plan_local_block, recommend
@@ -726,12 +727,19 @@ class MainWindow(Window):
         Args:
             result: Текст ответа фоновой операции.
         """
-        text = QPlainTextEdit(result, self, readOnly=True)
-        text.setWindowFlag(Qt.WindowType.Dialog)
-        text.setWindowTitle("Результат диагностики")
-        text.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        text.resize(640, 380)
-        text.show()
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Результат диагностики")
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.resize(640, 380)
+        text = QPlainTextEdit(result, dialog, readOnly=True)
+        buttons = QDialogButtonBox(dialog)
+        buttons.addButton("Закрыть", QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.rejected.connect(dialog.reject)
+
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(text)
+        layout.addWidget(buttons)
+        dialog.show()
         self.statusBar().clearMessage()
 
     @Slot()

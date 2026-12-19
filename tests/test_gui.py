@@ -10,6 +10,7 @@ from time import monotonic, sleep
 from unittest.mock import patch
 
 from PySide6.QtCore import QModelIndex, Qt, QTimer
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
@@ -348,7 +349,19 @@ class GuiTest(unittest.TestCase):
         result = self.window.findChild(QPlainTextEdit)
         self.assertEqual(result.toPlainText(), "SSH-2.0-test")
         self.assertTrue(result.isReadOnly())
-        result.close()
+        dialog = result.window()
+        self.assertIsInstance(dialog, QDialog)
+        close = dialog.findChild(QPushButton)
+        self.assertEqual(close.text(), "Закрыть")
+        close.click()
+        self.assertFalse(dialog.isVisible())
+
+    def test_diagnosis_closes_with_escape(self):
+        self.window.show_diagnosis("DNS: OK")
+        result = self.window.findChild(QPlainTextEdit)
+        dialog = result.window()
+        QTest.keyClick(result, Qt.Key.Key_Escape)
+        self.assertFalse(dialog.isVisible())
 
     def test_service_check_from_device_card(self):
         audit = Audit(
