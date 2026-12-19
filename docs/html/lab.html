@@ -116,6 +116,38 @@ DNS-сервер 10.77.112.20 и порт 9443, если в таблице не 
 </tbody>
 </table>
 </section>
+<section id="ufw-deffencer">
+<h2>UFW на deffencer<a class="headerlink" href="#ufw-deffencer" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Включайте UFW из консоли выделенной виртуальной машины. Перед изменениями
+проверьте правила, политику по умолчанию и слушающие сокеты.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+sudo<span class="w"> </span>ufw<span class="w"> </span>show<span class="w"> </span>added
+sudo<span class="w"> </span>ss<span class="w"> </span>-ltn
+</pre></div>
+</div>
+<p>На стенде deffencer использует адрес 10.77.112.10 на ens18, входящие
+подключения запрещены по умолчанию, исходящие разрешены. Если учебный
+сервис 8081 уже работает, используйте его. Для нового стенда запустите
+HTTP из пустого каталога в отдельном терминале.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8081</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">10</span>.77.112.10<span class="w"> </span>--directory<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Разрешите вход на этот порт только от второй ВМ, затем включите UFW.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="k">in</span><span class="w"> </span>on<span class="w"> </span>ens18<span class="w"> </span>proto<span class="w"> </span>tcp<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.77.112.20<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>to<span class="w"> </span><span class="m">10</span>.77.112.10<span class="w"> </span>port<span class="w"> </span><span class="m">8081</span><span class="w"> </span>comment<span class="w"> </span>analyzer-lab-http
+sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</pre></div>
+</div>
+<p>На attacker выполните проверку HTTP.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">3</span><span class="w"> </span>--fail<span class="w"> </span>http://10.77.112.10:8081/
+</pre></div>
+</div>
+<p>В анализаторе на deffencer нажмите <strong>Файрвол → Обновить UFW</strong>. Должны
+появиться статус <strong>UFW включён</strong>, правило ALLOW IN и локальный сокет
+10.77.112.10:8081. Выберите сокет и откройте <strong>Ограничить источник…</strong>,
+чтобы показать предварительный просмотр предлагаемого правила.</p>
+</section>
 <section id="id4">
 <h2>Порядок защиты<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
 <ol class="arabic simple">
