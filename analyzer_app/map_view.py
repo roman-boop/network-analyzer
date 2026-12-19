@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from .services import service_name
+from .window import add_dialog_close
 
 PORT_STATES = {"open": "Открыт", "closed": "Закрыт", "unknown": "Не определён"}
 
@@ -249,6 +250,7 @@ class DeviceDialog(QDialog):
         self.resize(690, 480)
 
         layout = QVBoxLayout(self)
+        add_dialog_close(self)
         latency = (
             "нет данных"
             if device.latency_ms is None
@@ -326,6 +328,7 @@ class DeviceDialog(QDialog):
         dialog = QDialog(self)
         dialog.setWindowTitle("Проверка DNS и TLS")
         form = QFormLayout(dialog)
+        add_dialog_close(dialog)
         name = QLineEdit(device.hostname or "")
         name.setObjectName("serviceName")
         name.setPlaceholderText("demo.test")

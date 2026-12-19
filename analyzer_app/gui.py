@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPlainTextEdit,
+    QVBoxLayout,
 )
 
 from .advice import can_plan_local_block, plan_local_block, recommend
@@ -32,7 +33,7 @@ from .scanner import ScanCancelled, scan
 from .services import PROFILE_NAMES
 from .service_check import check_service
 from .storage import Settings, Storage, StorageError
-from .window import Window, fill_table
+from .window import Window, add_dialog_close, fill_table
 from .workers import Task
 
 LEVELS = {"low": "Низкий", "medium": "Средний", "high": "Высокий"}
@@ -139,6 +140,7 @@ class FirewallPlanDialog(QDialog):
             lambda: QApplication.clipboard().setText(self.command.text())
         )
         layout = QFormLayout(self)
+        add_dialog_close(self)
         layout.addRow(QLabel(f"Локальный TCP-порт {port} · сеть {subnet}"))
         layout.addRow("Блокировать", self.source)
         layout.addRow("Действие", self.action)
@@ -726,12 +728,20 @@ class MainWindow(Window):
         Args:
             result: Текст ответа фоновой операции.
         """
-        text = QPlainTextEdit(result, self, readOnly=True)
-        text.setWindowFlag(Qt.WindowType.Dialog)
-        text.setWindowTitle("Результат диагностики")
-        text.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        text.resize(640, 380)
-        text.show()
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Результат диагностики")
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.resize(640, 380)
+        text = QPlainTextEdit(result, dialog, readOnly=True)
+        buttons = QDialogButtonBox(dialog)
+        buttons.addButton("Закрыть", QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.rejected.connect(dialog.reject)
+
+        layout = QVBoxLayout(dialog)
+        add_dialog_close(dialog)
+        layout.addWidget(text)
+        layout.addWidget(buttons)
+        dialog.show()
         self.statusBar().clearMessage()
 
     @Slot()
@@ -824,6 +834,8 @@ class MainWindow(Window):
         if audit is None or "export" in self.tasks:
             return
         dialog = QFileDialog(self, "Сохранить отчёт")
+        dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
+        add_dialog_close(dialog)
         dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
         formats = {"JSON (*.json)": "json", "CSV (*.csv)": "csv"}
         dialog.setNameFilters(list(formats))
