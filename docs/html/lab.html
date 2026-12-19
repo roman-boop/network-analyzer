@@ -65,11 +65,11 @@ openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> 
 </pre></div>
 </div>
 <p>Для проверки недоверенного сертификата запустите программу обычной командой
-без <code class="docutils literal notranslate"><span class="pre">SSL_CERT_FILE</span></code>. После демонстрации остановите сервисы сочетанием
+без <code class="docutils literal notranslate"><span class="pre">SSL_CERT_FILE</span></code>. После проверки остановите сервисы сочетанием
 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> на ВМ с сервисами.</p>
 </section>
-<section id="id3">
-<h2>Методика проверки<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<section id="dns-tls">
+<h2>Проверка DNS и TLS<a class="headerlink" href="#dns-tls" title="Ссылка на этот заголовок">¶</a></h2>
 <p>В анализаторе выберите локальный интерфейс и найдите 10.77.112.20.
 Укажите диапазон 9443–9443, чтобы увидеть учебный TCP-порт. Откройте карточку
 устройства и нажмите <strong>Проверить сервис</strong>. Для каждого сценария укажите
@@ -146,25 +146,7 @@ sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </
 <p>В анализаторе на deffencer нажмите <strong>Файрвол → Обновить UFW</strong>. Должны
 появиться статус <strong>UFW включён</strong>, правило ALLOW IN и локальный сокет
 10.77.112.10:8081. Выберите сокет и откройте <strong>Ограничить источник…</strong>,
-чтобы показать предварительный просмотр предлагаемого правила.</p>
-</section>
-<section id="id4">
-<h2>Порядок защиты<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Покажите изолированную подсеть и две машины. Запустите проверку подсети
-и откройте карту, затем карточку найденного устройства.</p></li>
-<li><p>Выполните проверку <code class="docutils literal notranslate"><span class="pre">demo.test</span></code> в учебном запуске. Покажите адрес DNS,
-время ответа, IP, статус TLS и срок действия.</p></li>
-<li><p>Введите <code class="docutils literal notranslate"><span class="pre">mismatch.demo.test</span></code>. Объясните, почему TCP-соединение
-установлено, а сертификат отклонён.</p></li>
-<li><p>Введите <code class="docutils literal notranslate"><span class="pre">other.demo.test</span></code>. Покажите сравнение двух IP. Уточните, что
-это учебная запись DNS, а совпадение проверяется с выбранным устройством.</p></li>
-<li><p>Откройте историю, сравните два аудита и экспортируйте один в JSON или CSV.
-Результат ручной DNS/TLS-проверки показан в отдельном окне.</p></li>
-<li><p>При наличии UFW откройте вкладку <strong>Файрвол</strong> и покажите состояние, правила
-и предлагаемые команды. Для проверки фильтрации используйте только
-выделенную ВМ и тестовый сервис.</p></li>
-</ol>
+чтобы просмотреть предлагаемое правило перед применением.</p>
 <p>Запустите <code class="docutils literal notranslate"><span class="pre">pytest</span></code> из корня проекта. Тесты DNS/TLS проверяют настоящий
 ответ локального DNS, TLS с доверенным сертификатом, неверное имя и отказ
 доверия. Тест Qt вызывает проверку из карточки устройства. Скрипт учебного
