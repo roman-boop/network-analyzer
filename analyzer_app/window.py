@@ -6,9 +6,13 @@ from PySide6.QtCore import Qt
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QDialog,
+    QHBoxLayout,
     QHeaderView,
     QMainWindow,
     QTableWidgetItem,
+    QToolButton,
+    QWidget,
 )
 
 
@@ -86,6 +90,27 @@ class Window(QMainWindow):
             self.ui.lastPort,
         ):
             field.setVisible(custom)
+
+def add_dialog_close(dialog: QDialog) -> None:
+    """Добавить крестик в правый верхний угол диалога.
+
+    Args:
+        dialog: Диалог с уже созданной раскладкой.
+    """
+    header = QWidget(dialog)
+    row = QHBoxLayout(header)
+    row.setContentsMargins(0, 0, 0, 0)
+    row.addStretch()
+
+    button = QToolButton(header)
+    button.setObjectName("closeDialog")
+    button.setText("×")
+    button.setToolTip("Закрыть")
+    button.setAccessibleName("Закрыть")
+    button.setMinimumSize(26, 26)
+    button.clicked.connect(dialog.reject)
+    row.addWidget(button)
+    dialog.layout().setMenuBar(header)
 
 
 def prepare_table(table, stretch_column):

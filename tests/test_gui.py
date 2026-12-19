@@ -10,6 +10,7 @@ from time import monotonic, sleep
 from unittest.mock import patch
 
 from PySide6.QtCore import QModelIndex, Qt, QTimer
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
@@ -20,6 +21,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSpinBox,
     QTableWidget,
+    QToolButton,
 )
 
 from analyzer_app import window
@@ -195,6 +197,9 @@ class GuiTest(unittest.TestCase):
         details = self.window.findChild(DeviceDialog).findChild(QPlainTextEdit)
         self.assertIn(alternate, details.toPlainText())
         self.assertIn("TCP-порты проверены по IP.", details.toPlainText())
+        card = self.window.findChild(DeviceDialog)
+        card.findChild(QToolButton, "closeDialog").click()
+        self.assertFalse(card.isVisible())
 
     def test_cancel_keeps_event_loop_responsive_and_history_empty(self):
         running = Event()
@@ -301,7 +306,8 @@ class GuiTest(unittest.TestCase):
         self.assertIn("в подсети аудита", dialog.message.text())
         self.assertFalse(dialog.copy.isEnabled())
         self.assertEqual(dialog.command.text(), "")
-        dialog.close()
+        dialog.findChild(QToolButton, "closeDialog").click()
+        self.assertFalse(dialog.isVisible())
 
     def test_one_export_action_saves_both_formats(self):
         self.window.history.append(
@@ -348,7 +354,56 @@ class GuiTest(unittest.TestCase):
         result = self.window.findChild(QPlainTextEdit)
         self.assertEqual(result.toPlainText(), "SSH-2.0-test")
         self.assertTrue(result.isReadOnly())
-        result.close()
+        dialog = result.window()
+        dialog.findChild(QToolButton, "closeDialog").click()
+        self.assertFalse(dialog.isVisible())
+
+    def test_diagnosis_closes_with_escape(self):
+        self.window.show_diagnosis("DNS: OK")
+        result = self.window.findChild(QPlainTextEdit)
+        dialog = result.window()
+        QTest.keyClick(result, Qt.Key.Key_Escape)
+        self.assertFalse(dialog.isVisible())
+
+    def test_close_service_form_does_not_run_diagnosis(self):
+        audit = Audit(
+            "2026-01-01", "eth0", INTERFACE.network, None, [23], [DEVICE]
+        )
+        self.window.audit = audit
+        self.window.show_device(DEVICE)
+        card = self.window.findChild(DeviceDialog)
+
+        def close_service_form():
+            dialog = card.findChild(QDialog)
+            dialog.findChild(QToolButton, "closeDialog").click()
+
+        with patch("analyzer_app.gui.check_service") as check:
+            QTimer.singleShot(0, close_service_form)
+            button = next(
+                control for control in card.findChildren(QPushButton)
+                if control.text() == "Проверить сервис"
+            )
+            button.click()
+            check.assert_not_called()
+        self.assertFalse(self.window.tasks)
+
+    def test_close_export_form_does_not_save_report(self):
+        audit = Audit(
+            "2026-01-01", "eth0", INTERFACE.network, None, [23], [DEVICE]
+        )
+        self.window.history.append(audit)
+        self.window.render_history()
+        self.window.ui.historyTable.selectRow(0)
+
+        def close_export_form():
+            dialog = self.window.findChild(QFileDialog)
+            dialog.findChild(QToolButton, "closeDialog").click()
+
+        with patch.object(self.storage, "export") as export:
+            QTimer.singleShot(0, close_export_form)
+            self.window.ui.exportReport.click()
+            export.assert_not_called()
+        self.assertFalse(self.window.tasks)
 
     def test_service_check_from_device_card(self):
         audit = Audit(
